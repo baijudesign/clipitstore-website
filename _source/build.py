@@ -165,6 +165,30 @@ for p in PRODUCTS:
 for k, v in BADGES.items():
     T[f"badge.{k}"] = (v["en"], v["ml"])
 
+# ---------------------------------------------------------------- gift idea articles
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from articles import ARTICLES
+T.update({
+  "navGifts": ("Gift Ideas", "ഗിഫ്റ്റ് ഐഡിയകൾ"),
+  "giftsEyebrow": ("Gift Ideas", "ഗിഫ്റ്റ് ഐഡിയകൾ"),
+  "giftsTitle": ("Photo gift ideas for every occasion", "എല്ലാ ആഘോഷങ്ങൾക്കും ഫോട്ടോ ഗിഫ്റ്റ് ഐഡിയകൾ"),
+  "giftsSub": ("Not sure what to order? These guides help you pick the right photo gift for birthdays, weddings and events.",
+               "എന്ത് ഓർഡർ ചെയ്യണം എന്ന് സംശയമുണ്ടോ? പിറന്നാളിനും കല്യാണത്തിനും പരിപാടികൾക്കും ചേരുന്ന ഫോട്ടോ ഗിഫ്റ്റ് തിരഞ്ഞെടുക്കാൻ ഇവ സഹായിക്കും."),
+  "readMore": ("Read →", "വായിക്കൂ →"),
+  "artProducts": ("Products in this guide", "ഈ ലേഖനത്തിലെ പ്രോഡക്ട്സ്"),
+  "artCtaTitle": ("Have an idea? Tell us on WhatsApp", "ഐഡിയ ഉണ്ടോ? വാട്സ്ആപ്പിൽ പറയൂ"),
+  "artCtaText": ("Send your photos and what you need. We will help you choose and give you the price.",
+                 "ഫോട്ടോകളും എന്താണ് വേണ്ടതെന്നും അയക്കൂ. തിരഞ്ഞെടുക്കാനും വില അറിയാനും ഞങ്ങൾ സഹായിക്കാം."),
+  "moreGuides": ("More gift ideas", "കൂടുതൽ ഗിഫ്റ്റ് ഐഡിയകൾ"),
+  "allGuides": ("← All gift ideas", "← എല്ലാ ഗിഫ്റ്റ് ഐഡിയകളും"),
+})
+for a in ARTICLES:
+    s = "a." + a["slug"]
+    T[s + ".title"], T[s + ".desc"], T[s + ".intro"] = a["title"], a["desc"], a["intro"]
+    for n, (h, para) in enumerate(a["sections"]):
+        T[f"{s}.h{n}"], T[f"{s}.p{n}"] = h, para
+
 def t(key, tag="span", cls="", extra=""):
     c = f' class="{cls}"' if cls else ""
     return f'<{tag}{c} data-i18n="{key}"{extra}>{html.escape(T[key][0])}</{tag}>'
@@ -222,6 +246,7 @@ def nav(root, home=False):
       <div class="menu">
         <a href="{h}#home" data-i18n="navHome">{e('navHome')}</a>
         <a href="{h}#products" data-i18n="navProducts">{e('navProducts')}</a>
+        <a href="{root}gift-ideas/index.html" data-i18n="navGifts">{e('navGifts')}</a>
         <a href="{h}#about" data-i18n="navAbout">{e('navAbout')}</a>
         <a href="{h}#contact" data-i18n="navContact">{e('navContact')}</a>
       </div>
@@ -239,6 +264,7 @@ def footer(root):
     <div class="foot-links">
       <a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://instagram.com/{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>
+      <a href="{root}gift-ideas/index.html" data-i18n="navGifts">{e('navGifts')}</a>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
     </div>
     <div>© {date.today().year} Clipit Store · Thiruvananthapuram · clipitstore.in</div>
@@ -275,6 +301,81 @@ def card(p, root):
     </div>
   </div>
 </article>"""
+
+def gift_card(a, root):
+    s = "a." + a["slug"]
+    link = f"{root}gift-ideas/{a['slug']}/index.html"
+    cs, cn = a["cover"]
+    return f"""<article class="gift-card">
+  <a class="gift-img" href="{link}">{img(cs, cn, root, a['title'][0], 'art-photo', sm=True)}</a>
+  <div class="gift-body">
+    <h3><a href="{link}" data-i18n="{s}.title">{html.escape(a['title'][0])}</a></h3>
+    <p data-i18n="{s}.desc">{html.escape(a['desc'][0])}</p>
+    <a class="gift-more" href="{link}" data-i18n="readMore">{e('readMore')}</a>
+  </div>
+</article>"""
+
+def gifts_section(root, hid="gifts"):
+    return f"""<section id="{hid}" class="gifts">
+  <div class="wrap">
+    {t('giftsEyebrow', cls='eyebrow')}
+    {t('giftsTitle', 'h2', 'title')}
+    {t('giftsSub', 'p', 'subtitle')}
+    <div class="gift-grid">{''.join(gift_card(a, root) for a in ARTICLES)}</div>
+  </div>
+</section>
+"""
+
+def article_page(a):
+    root = "../../"
+    s = "a." + a["slug"]
+    path = f"/gift-ideas/{a['slug']}/"
+    url = SITE + path
+    cs, cn = a["cover"]
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"][0], "description": a["desc"][0],
+           "image": f"{SITE}/assets/img/products/{cs}-1.jpg", "inLanguage": "en-IN",
+           "author": {"@type": "Organization", "name": "Clipit Store"},
+           "publisher": {"@type": "Organization", "name": "Clipit Store", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/logo.png"}},
+           "datePublished": "2026-12-02", "mainEntityOfPage": url},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+           {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+           {"@type": "ListItem", "position": 2, "name": "Gift Ideas", "item": SITE + "/gift-ideas/"},
+           {"@type": "ListItem", "position": 3, "name": a["title"][0], "item": url}]}]
+    out = head(f"{a['title'][0]} | Clipit Store", a["desc"][0], path, f"assets/img/products/{cs}-1.jpg", root, ld)
+    out += nav(root)
+    body = "".join(f'<h2 data-i18n="{s}.h{n}">{html.escape(h[0])}</h2><p data-i18n="{s}.p{n}">{html.escape(pa[0])}</p>'
+                   for n, (h, pa) in enumerate(a["sections"]))
+    prods = [next(p for p in PRODUCTS if p["slug"] == ps) for ps in a["products"]]
+    others = [x for x in ARTICLES if x is not a]
+    out += f"""<main id="main" class="art-wrap">
+  <a href="{root}gift-ideas/index.html" class="pp-back" data-i18n="allGuides">{e('allGuides')}</a>
+  <article class="art">
+    <h1 class="pp-title" data-i18n="{s}.title">{html.escape(a['title'][0])}</h1>
+    <p class="art-intro" data-i18n="{s}.intro">{html.escape(a['intro'][0])}</p>
+    <div class="art-cover">{img(cs, cn, root, a['title'][0], 'art-photo', eager=True)}</div>
+    {body}
+  </article>
+  <h2 class="rel-title" data-i18n="artProducts">{e('artProducts')}</h2>
+  <div class="grid art-products">{''.join(card(p, root) for p in prods)}</div>
+  <div class="art-cta">
+    <h2 data-i18n="artCtaTitle">{e('artCtaTitle')}</h2>
+    <p data-i18n="artCtaText">{e('artCtaText')}</p>
+    <a href="https://wa.me/{WHATSAPP}" data-wa-general class="btn btn-primary contact-wa" target="_blank" rel="noopener">{ICON['wa']}<span data-i18n="cBtn">{e('cBtn')}</span></a>
+  </div>
+  <h2 class="rel-title" data-i18n="moreGuides">{e('moreGuides')}</h2>
+  <div class="gift-grid">{''.join(gift_card(x, root) for x in others)}</div>
+</main>
+"""
+    return out + footer(root)
+
+def gifts_index():
+    root = "../"
+    out = head("Photo Gift Ideas for Birthdays, Weddings and Events | Clipit Store",
+               "Photo gift ideas from Clipit Store: birthday gifts under ₹500, wedding return gifts, and custom badges for school and college events.",
+               "/gift-ideas/", "assets/img/products/custom-photo-fridge-magnet-1.jpg", root)
+    out += nav(root)
+    out += '<main id="main">' + gifts_section(root, "top") + "</main>\n"
+    return out + footer(root)
 
 # ---------------------------------------------------------------- pages
 def home():
@@ -324,6 +425,7 @@ def home():
   </div>
 </section>
 
+{gifts_section(root)}
 <section id="how" class="how">
   <div class="wrap">
     {t('howEyebrow', cls='eyebrow')}
@@ -466,13 +568,16 @@ w("index.html", home())
 for i, p in enumerate(PRODUCTS):
     w(f"products/{p['slug']}/index.html", product_page(i, p))
 w("404.html", not_found())
+w("gift-ideas/index.html", gifts_index())
+for a in ARTICLES:
+    w(f"gift-ideas/{a['slug']}/index.html", article_page(a))
 w("CNAME", "clipitstore.in\n")
 w(".nojekyll", "")
 w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 today = date.today().isoformat()
-urls = [SITE + "/"] + [f"{SITE}/products/{p['slug']}/" for p in PRODUCTS]
+urls = [SITE + "/"] + [f"{SITE}/products/{p['slug']}/" for p in PRODUCTS] + [SITE + "/gift-ideas/"] + [f"{SITE}/gift-ideas/{a['slug']}/" for a in ARTICLES]
 w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 i18n = {"en": {k: v[0] for k, v in T.items()}, "ml": {k: v[1] for k, v in T.items()}, "wa": WHATSAPP}
 w("assets/js/i18n.js", "// Generated by build.py. Edit the text in build.py, not here.\nwindow.I18N = " + json.dumps(i18n, ensure_ascii=False, indent=0) + ";\n")
-print("built", len(PRODUCTS) + 2, "pages into", OUT)
+print("built", len(PRODUCTS) + 3 + len(ARTICLES), "pages into", OUT)
