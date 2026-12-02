@@ -269,7 +269,6 @@ def card(p, root):
   <a class="card-img" href="{link}"><span class="{bcls}" data-i18n="badge.{p['badge']}">{BADGES[p['badge']]['en']}</span>{img(s, 1, root, p['name']['en'], 'art-photo')}</a>
   <div class="card-body">
     <h3><a href="{link}" data-i18n="{s}.name">{html.escape(p['name']['en'])}</a></h3>
-    <div class="dims" data-i18n="{s}.dims">{html.escape(p['dims']['en'])}</div>
     <div class="card-foot">
       {price_html(p['card_price'], p['card_orig'])}
       <a class="buy" href="{link}" data-i18n="buy">{e('buy')}</a>
