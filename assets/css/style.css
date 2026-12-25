@@ -260,3 +260,6 @@ html[lang="ml"] .art h2, html[lang="ml"] .gift-body h3, html[lang="ml"] .art-cta
 .foot-products a { padding: 4px 0; }
 .foot-products a:hover { color: var(--yellow); }
 .lang-btn[lang="en"] { font-family: "Inter", sans-serif; }
+
+/* Seasonal snow (switches itself off by date in site.js) */
+.hero-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }

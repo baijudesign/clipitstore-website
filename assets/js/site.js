@@ -130,4 +130,73 @@
     }
   }
 
+  /* ---------- seasonal snow on the home banner ----------
+     Shows only until SNOW_UNTIL (India time), then switches itself off.
+     To bring it back next season, change the date. */
+  var SNOW_UNTIL = new Date("2027-01-03T00:00:00+05:30"); // last day shown: 2 January 2027
+  var snowHero = document.querySelector(".hero");
+  if (snowHero && new Date() < SNOW_UNTIL && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var sc = document.createElement("canvas"); sc.className = "hero-snow"; sc.setAttribute("aria-hidden", "true");
+    snowHero.appendChild(sc);
+    var sx = sc.getContext("2d"), flakes = [], W = 0, H = 0, sdpr = 1, visible = true, raf = 0, last = 0;
+    // Snow that lands builds up along the bottom of the banner (one height per 6px column).
+    var COL = 6, pile = [], PILE_MAX = 24;
+    var makeFlake = function (top) {
+      var r = 1 + Math.random() * 2.6;
+      return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: r,
+               vy: 18 + r * 14 + Math.random() * 10, sway: 10 + Math.random() * 18,
+               ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 0.9, a: 0.45 + Math.random() * 0.5 };
+    };
+    var resizeSnow = function () {
+      sdpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = snowHero.offsetWidth; H = snowHero.offsetHeight;
+      sc.width = W * sdpr; sc.height = H * sdpr; sx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+      var count = Math.round(Math.min(W < 600 ? 45 : 110, W * H / 9000));
+      while (flakes.length < count) flakes.push(makeFlake(false));
+      flakes.length = count;
+      PILE_MAX = W < 600 ? 16 : 26;
+      var cols = Math.ceil(W / COL) + 1;
+      while (pile.length < cols) pile.push(0);
+      pile.length = cols;
+    };
+    var land = function (x, r) {
+      var c = Math.max(0, Math.min(pile.length - 1, Math.round(x / COL)));
+      var add = r * 0.55;
+      for (var k = -3; k <= 3; k++) {
+        var j = c + k; if (j < 0 || j >= pile.length) continue;
+        pile[j] = Math.min(PILE_MAX * (0.75 + 0.25 * Math.sin(j * 0.21) * Math.sin(j * 0.05)), pile[j] + add * (1 - Math.abs(k) / 4));
+      }
+    };
+    var drawPile = function () {
+      sx.globalAlpha = 0.95;
+      sx.beginPath(); sx.moveTo(0, H);
+      for (var j = 0; j < pile.length; j++) sx.lineTo(j * COL, H - pile[j]);
+      sx.lineTo(W, H); sx.closePath(); sx.fill();
+      sx.globalAlpha = 1;
+    };
+    var tick = function (now) {
+      var dt = Math.min((now - (last || now)) / 1000, 0.05); last = now;
+      sx.clearRect(0, 0, W, H);
+      sx.fillStyle = "#FFFFFF";
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.vy * dt; f.ph += f.sp * dt;
+        var fx = f.x + Math.sin(f.ph) * f.sway;
+        var ground = H - (pile[Math.max(0, Math.min(pile.length - 1, Math.round(fx / COL)))] || 0);
+        if (f.y + f.r >= ground) { land(fx, f.r); flakes[i] = makeFlake(true); continue; }
+        sx.globalAlpha = f.a;
+        sx.beginPath(); sx.arc(fx, f.y, f.r, 0, 6.2832); sx.fill();
+      }
+      drawPile();
+      raf = (visible && !document.hidden) ? requestAnimationFrame(tick) : 0;
+    };
+    var startSnow = function () { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } };
+    resizeSnow(); window.addEventListener("resize", resizeSnow);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; startSnow(); }).observe(snowHero);
+    }
+    document.addEventListener("visibilitychange", startSnow);
+    startSnow();
+  }
+
 })();
