@@ -185,10 +185,6 @@ html[lang="ml"] p, html[lang="ml"] .steps, html[lang="ml"] .subtitle { font-fami
 html[lang="ml"] .dims, html[lang="ml"] .stats span { font-family: "Anek ML SemiCond", "Anek ML Cond", sans-serif; font-weight: 300; font-size: .95rem; }
 html[lang="ml"] .lang-btn { font-family: "Inter", sans-serif; }
 
-/* Desktop only: neon cursor on the banner */
-@media (hover: hover) and (pointer: fine) {
-  .hero.hovering, .hero.hovering * { cursor: none; }
-}
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; padding: 56px 20px 70px; gap: 30px; }
   .hero-card { max-width: 420px; width: 100%; margin: 0 auto; }

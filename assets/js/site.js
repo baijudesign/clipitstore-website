@@ -89,30 +89,44 @@
     var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (hero && fine && !calm) {
+      // Neon trail behind the real mouse pointer. The system cursor stays visible, so the
+      // pointer itself never lags; the glow is drawn cheaply (no canvas shadows) at screen sharpness.
       var cv = document.createElement("canvas"); cv.className = "hero-trail"; hero.appendChild(cv);
-      var ctx = cv.getContext("2d"), pts = [], LIFE = 700, running = false;
-      var size = function () { cv.width = hero.offsetWidth; cv.height = hero.offsetHeight; };
+      var ctx = cv.getContext("2d"), pts = [], LIFE = 320, running = false, rect = null, dpr = 1;
+      var size = function () {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = hero.offsetWidth * dpr; cv.height = hero.offsetHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); rect = null;
+      };
       size(); window.addEventListener("resize", size);
+      window.addEventListener("scroll", function () { rect = null; }, { passive: true });
+      var LAYERS = [[16, "255,204,26", 0.12], [9, "255,204,26", 0.28], [4, "255,230,140", 0.7], [1.6, "255,255,255", 1]];
       var draw = function (now) {
-        pts = pts.filter(function (p) { return now - p.t < LIFE; });
+        while (pts.length && now - pts[0].t > LIFE) pts.shift();
         ctx.clearRect(0, 0, cv.width, cv.height);
-        ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.globalCompositeOperation = "lighter";
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
         for (var i = 1; i < pts.length; i++) {
           var a = pts[i - 1], b = pts[i], life = 1 - (now - b.t) / LIFE;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-          ctx.shadowColor = "#FFCC1A"; ctx.shadowBlur = 18;
-          ctx.strokeStyle = "rgba(255,204,26," + 0.6 * life + ")"; ctx.lineWidth = 4 + 8 * life; ctx.stroke();
-          ctx.shadowBlur = 6; ctx.strokeStyle = "rgba(255,255,255," + 0.95 * life + ")"; ctx.lineWidth = 1.5 + 2 * life; ctx.stroke();
+          for (var k = 0; k < LAYERS.length; k++) {
+            var L = LAYERS[k];
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = "rgba(" + L[1] + "," + (L[2] * life).toFixed(3) + ")";
+            ctx.lineWidth = L[0] * (0.35 + 0.65 * life); ctx.stroke();
+          }
         }
         if (pts.length) requestAnimationFrame(draw); else running = false;
       };
-      hero.addEventListener("mousemove", function (e) {
-        var r = hero.getBoundingClientRect();
-        pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
-        hero.classList.add("hovering");
+      hero.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        if (!rect) rect = hero.getBoundingClientRect();
+        var list = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+        if (!list.length) list = [e];
+        var t = performance.now();
+        for (var j = 0; j < list.length; j++) pts.push({ x: list[j].clientX - rect.left, y: list[j].clientY - rect.top, t: t });
         if (!running) { running = true; requestAnimationFrame(draw); }
-      });
-      hero.addEventListener("mouseleave", function () { hero.classList.remove("hovering"); });
+      }, { passive: true });
+      hero.addEventListener("pointerenter", function () { hero.classList.add("hovering"); });
+      hero.addEventListener("pointerleave", function () { hero.classList.remove("hovering"); });
     }
   }
 
