@@ -41,6 +41,7 @@ button, select { font-family: inherit; }
 .hero-inner { max-width: 1200px; margin: 0 auto; padding: 100px 24px 110px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; position: relative; z-index: 1; }
 .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--yellow); color: var(--navy); font-size: .85rem; font-weight: 700; margin-bottom: 22px; }
 .hero h1 { font-family: "Fredoka", "Anek ML Cond", sans-serif; font-size: clamp(2.4rem, 5vw, 3.9rem); font-weight: 700; line-height: 1.1; margin-bottom: 20px; }
+.hero h1 .pill { display: table; font-family: "Inter", "Anek ML Cond", sans-serif; line-height: 1.6; }
 .hero h1 .hl { color: var(--yellow); }
 .hero p { font-size: 1.1rem; color: #D5DAFF; max-width: 520px; margin-bottom: 34px; }
 .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -252,3 +253,14 @@ html[lang="ml"] .art h2, html[lang="ml"] .gift-body h3, html[lang="ml"] .art-cta
   .gift-card { grid-template-columns: 88px 1fr; gap: 12px; }
   .art-cta { padding: 26px 18px; }
 }
+
+/* Product page: extra details and questions */
+.pp-more { padding: 56px 0 0; max-width: 820px; }
+.pp-more h2 { font-family: "Fredoka", "Anek ML Cond", sans-serif; font-size: 1.4rem; margin: 26px 0 8px; line-height: 1.3; }
+.pp-more p { color: var(--ink); font-size: 1.05rem; }
+.pp-more .faq-list { margin-top: 14px; }
+.pp-wrap .gift-grid, .art-wrap .gift-grid { margin-top: 18px; }
+.foot-products { max-width: 1200px; margin: 0 auto 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(185,194,255,.25); display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9rem; }
+.foot-products a { padding: 4px 0; }
+.foot-products a:hover { color: var(--yellow); }
+.lang-btn[lang="en"] { font-family: "Inter", sans-serif; }
