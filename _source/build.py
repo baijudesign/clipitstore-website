@@ -15,7 +15,8 @@ WHATSAPP = "917994016295"
 PHONE_DISPLAY = "+91 79940 16295"
 EMAIL = "storeclipit@gmail.com"
 INSTAGRAM = "clipitstore"
-# True: say "Kerala" / "Thiruvananthapuram" in the page text (helps local searches). False: footer only.
+# True: say "Kerala" in the page text (helps local searches). False: footer only.
+# Baiju wants only "Kerala" on the site, never the city name.
 PLACE_NAMES = True
 # Code from Search Console (HTML tag method). Paste only the content="..." value.
 GOOGLE_VERIFICATION = ""
@@ -174,11 +175,11 @@ T.update({
 FAQ_RANGE = range(1, 6)
 if PLACE_NAMES:
     T["q6"] = ("Where is Clipit Store located?", "Clipit Store എവിടെയാണ്?")
-    T["a6"] = ("We are based in Thiruvananthapuram, Kerala. Order on WhatsApp from anywhere and we deliver across Kerala and the rest of India.",
-               "ഞങ്ങൾ തിരുവനന്തപുരത്താണ്. എവിടെ നിന്നും വാട്സ്ആപ്പിൽ ഓർഡർ ചെയ്യാം, കേരളത്തിലും ഇന്ത്യയിലെവിടെയും എത്തിക്കും.")
+    T["a6"] = ("We are based in Kerala. Order on WhatsApp from anywhere and we deliver across Kerala and the rest of India.",
+               "ഞങ്ങൾ കേരളത്തിലാണ്. എവിടെ നിന്നും വാട്സ്ആപ്പിൽ ഓർഡർ ചെയ്യാം, കേരളത്തിലും ഇന്ത്യയിലെവിടെയും എത്തിക്കും.")
     FAQ_RANGE = range(1, 7)
-    T["aboutText"] = (T["aboutText"][0].replace("is a customised photo gifts shop.", "is a customised photo gifts shop in Thiruvananthapuram, Kerala."),
-                      T["aboutText"][1].replace("ഒരു കസ്റ്റമൈസ്ഡ്", "തിരുവനന്തപുരത്തുള്ള ഒരു കസ്റ്റമൈസ്ഡ്"))
+    T["aboutText"] = (T["aboutText"][0].replace("is a customised photo gifts shop.", "is a customised photo gifts shop in Kerala."),
+                      T["aboutText"][1].replace("ഒരു കസ്റ്റമൈസ്ഡ്", "കേരളത്തിലുള്ള ഒരു കസ്റ്റമൈസ്ഡ്"))
 for p in PRODUCTS:
     s = p["slug"]
     T[f"{s}.name"] = (p["name"]["en"], p["name"]["ml"])
@@ -306,7 +307,7 @@ def footer(root):
       <a href="{base()}gift-ideas/">{e('navGifts')}</a>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
     </div>
-    <div>© {date.today().year} Clipit Store · Thiruvananthapuram{", Kerala" if PLACE_NAMES else ""} · clipitstore.in</div>
+    <div>© {date.today().year} Clipit Store · Kerala · clipitstore.in</div>
   </div>
 </footer>
 <a class="wa-float" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener" data-wa-general aria-label="WhatsApp">{ICON['wa']}<span>{e('waFloat')}</span></a>
@@ -424,7 +425,7 @@ def home():
     store_ld = {"@context": "https://schema.org", "@type": "Store", "@id": SITE + "/#store", "name": "Clipit Store", "url": SITE + "/",
                 "logo": f"{SITE}/assets/img/logo.png", "image": f"{SITE}/assets/img/products/custom-photo-fridge-magnet-1.jpg",
                 "telephone": "+917994016295", "email": EMAIL, "priceRange": "₹79 - ₹699",
-                "address": {"@type": "PostalAddress", "addressLocality": "Thiruvananthapuram", "addressRegion": "Kerala", "addressCountry": "IN"},
+                "address": {"@type": "PostalAddress", "addressRegion": "Kerala", "addressCountry": "IN"},
                 "areaServed": [{"@type": "State", "name": "Kerala"}, {"@type": "Country", "name": "India"}], "sameAs": [f"https://instagram.com/{INSTAGRAM}"]}
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Clipit Store", "alternateName": ["Clipit", "clipitstore.in"], "url": SITE + "/"}
     out = head(L(T["homeMetaTitle"]) + " | Clipit Store",
