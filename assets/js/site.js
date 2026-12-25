@@ -1,4 +1,4 @@
-/* Clipit Store site behaviour: language switch, product page order button, banner effects. */
+/* Clipit Store site behaviour: product page order button, banner effects. */
 (function () {
   var I = window.I18N, WA = I.wa;
   var lang = document.documentElement.lang === "ml" ? "ml" : "en";
@@ -6,31 +6,17 @@
 
   function tr(k) { return (I[lang] && I[lang][k] !== undefined) ? I[lang][k] : I.en[k]; }
 
-  function applyLang(l) {
-    lang = l;
-    document.documentElement.lang = l;
-    try { localStorage.setItem("clipit-lang", l); } catch (e) {}
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var v = tr(el.getAttribute("data-i18n"));
-      if (v !== undefined) el.textContent = v;
-    });
-    document.querySelectorAll("[data-wa-general]").forEach(function (a) {
-      a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(tr("mGeneral"));
-    });
-    if (P) updateProduct();
-  }
-
-  var btn = document.getElementById("lang-btn");
-  if (btn) btn.addEventListener("click", function () { applyLang(lang === "en" ? "ml" : "en"); });
+  document.querySelectorAll("[data-wa-general]").forEach(function (a) {
+    a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(tr("mGeneral"));
+  });
 
   /* ---------- product page ---------- */
   var sel, priceEl, oldEl, dimsEl, buyEl;
   function updateProduct() {
-    var name = tr(P.slug + ".name");
-    var dims = tr(P.slug + ".dims");
+    var name = P.name;
+    var dims = P.dims;
     var price = P.price, orig = P.original, qty = "1";
     if (P.tiers) {
-      sel.querySelectorAll("option").forEach(function (o, i) { o.textContent = P.tiers[i].label[lang]; });
       var idx = sel.selectedIndex < 0 ? 0 : sel.selectedIndex;
       var t = P.tiers[idx];
       price = t.price;
@@ -57,6 +43,7 @@
     dimsEl = document.getElementById("pp-dims");
     buyEl = document.getElementById("pp-buy");
     if (sel) sel.addEventListener("change", updateProduct);
+    updateProduct();
 
     var main = document.getElementById("pp-main-img");
     document.querySelectorAll(".pp-thumb").forEach(function (b) {
@@ -129,5 +116,4 @@
     }
   }
 
-  applyLang(lang);
 })();
