@@ -30,11 +30,11 @@ BUY_URL = ""                    # payment page link, when there is one
 PRICE = 389                     # offer price in rupees (Baiju, 2026-12-27)
 FULL_PRICE = 999                # shown struck out; 0 = no offer
 
-# Offer rounds: each lasts OFFER_DAYS, and the next one starts by itself the day after (India time).
-# The page says the offer may be renewed, because it is. Do not add "last chance" or "price goes up" wording
-# unless the price really goes back to FULL_PRICE between rounds.
+# Price rounds (Baiju, 2026-12-27). Each entry is (days, price in rupees); after the last one it starts again
+# from the first, by itself, at midnight India time. What is charged must match what the page shows that day:
+# with WhatsApp the order message carries the day's price; a fixed-price payment link (BUY_URL) would not.
+PHASES = [(15, PRICE), (2, 699), (1, FULL_PRICE)]
 OFFER_START = "2026-12-27"      # first day of the first round: set to the day sales start
-OFFER_DAYS = 15                 # 0 = no last date shown
 
 BOOK = {"title": "ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ്"}
 N_CH = 14   # chapters in the ebook
@@ -63,11 +63,11 @@ NOT_FOR = ["ഒന്നും ചെയ്യാതെ പൈസ വരണം �
            "ആദ്യ മാസം തന്നെ വലിയ ലാഭം വേണം എന്നാണെങ്കിൽ. ഞാൻ അങ്ങനെ ഒരു ഉറപ്പ് തരുന്നില്ല."]
 
 LIVE = STATUS == "live"
-# The last date only means something once people can buy. SHOW_OFFER=1 shows it in a preview.
-SHOW_OFFER = bool(OFFER_DAYS and FULL_PRICE and (LIVE or os.environ.get("SHOW_OFFER")))
+# Rounds only mean something once people can buy. SHOW_OFFER=1 shows them in a preview.
+SHOW_OFFER = bool(PHASES and FULL_PRICE and (LIVE or os.environ.get("SHOW_OFFER")))
 CTA = f"₹{PRICE}-ന് ബുക്ക് വാങ്ങൂ" if LIVE else "റെഡിയാകുമ്പോൾ അറിയിക്കൂ"
 CTA_NOTE = "" if LIVE else "WhatsApp തുറക്കും. മെസ്സേജ് അയച്ചാൽ മതി, ഇപ്പോൾ പൈസ വേണ്ട."
-MSG = ("ഹലോ Clipit Store, എനിക്ക് ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ് ഇ-ബുക്ക് വാങ്ങണം." if LIVE else
+MSG = ("ഹലോ Clipit Store, എനിക്ക് ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ് ഇ-ബുക്ക് വാങ്ങണം. വില: ₹" + str(PRICE) if LIVE else
        "ഹലോ Clipit Store, ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ് ഇ-ബുക്ക് റെഡിയാകുമ്പോൾ എന്നെ അറിയിക്കണേ.")
 HREF = (LIVE and BUY_URL) or f"https://wa.me/{WA}?text={urllib.parse.quote(MSG)}"
 
@@ -272,21 +272,39 @@ def page():
     if LIVE:
         ld.append({"@context": "https://schema.org", "@type": "Book", "name": BOOK["title"], "inLanguage": "ml",
                    "bookFormat": "https://schema.org/EBook", "image": f"{SITE}{EB}share.jpg",
-                   "publisher": {"@type": "Organization", "name": "Clipit Store"},
-                   "offers": {"@type": "Offer", "price": str(PRICE), "priceCurrency": "INR",
-                              "availability": "https://schema.org/InStock", "url": SITE + PATH}})
+                   "publisher": {"@type": "Organization", "name": "Clipit Store"}})
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     robots = "" if LIVE else '<meta name="robots" content="noindex">\n'
     note = f'<p class="eb-note">{e(CTA_NOTE)}</p>' if CTA_NOTE else ""
-    old = f'<s aria-label="യഥാർത്ഥ വില {FULL_PRICE} രൂപ">₹{FULL_PRICE}</s>' if FULL_PRICE else ""
-    until = '<p class="eb-until" hidden>ഈ ഓഫർ <b></b> വരെ. അതിനുശേഷം ഓഫർ പുതുക്കുകയോ മാറ്റുകയോ ചെയ്യാം.</p>' if SHOW_OFFER else ""
-    offer_js = f"""
-  var start = Date.parse("{OFFER_START}T00:00:00+05:30"), DAY = 864e5, len = {OFFER_DAYS} * DAY;
-  var round = Math.max(0, Math.floor((Date.now() - start) / len));
-  var last = new Date(start + (round + 1) * len - DAY / 2);
-  var box = document.querySelector(".eb-until");
-  box.querySelector("b").textContent = new Intl.DateTimeFormat("ml-IN", {{ day: "numeric", month: "long", timeZone: "Asia/Kolkata" }}).format(last);
-  box.hidden = false;""" if SHOW_OFFER else ""
+    old = f'<s class="js-s" aria-label="യഥാർത്ഥ വില {FULL_PRICE} രൂപ">₹{FULL_PRICE}</s>' if FULL_PRICE else ""
+    until = '<p class="eb-until" hidden></p>' if SHOW_OFFER else ""
+    offer_js = """
+  var START = Date.parse("%sT00:00:00+05:30"), DAY = 864e5, PH = %s, FULL = %d;
+  var CYCLE = PH.reduce(function (n, x) { return n + x[0]; }, 0);
+  var all = function (q, f) { document.querySelectorAll(q).forEach(f); };
+  var dayName = function (n) { return new Intl.DateTimeFormat("ml-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" }).format(new Date(START + n * DAY + DAY / 2)); };
+  function showOffer(now) {
+    var day = Math.max(0, Math.floor((now - START) / DAY)), d = day %% CYCLE, i = 0, last = day - d - 1;
+    while (d >= PH[i][0]) { d -= PH[i][0]; last += PH[i][0]; i++; }
+    last += PH[i][0];
+    var price = PH[i][1], next = PH[i + 1], cut = price < FULL;
+    all(".js-p", function (x) { x.textContent = "₹" + price; });
+    all(".js-s", function (x) { x.style.display = cut ? "" : "none"; });
+    all(".off", function (x) { x.style.display = cut ? "" : "none"; x.textContent = "ഓഫർ: " + Math.round(100 - price * 100 / FULL) + "%% കുറവ്"; });
+    all(".eb-until", function (x) {
+      x.hidden = !cut;
+      x.innerHTML = "₹" + price + " ഓഫർ <b>" + dayName(last) + "</b> വരെ." + (i === 0 && next ? " അതുകഴിഞ്ഞാൽ ₹" + next[1] + "." : "");
+    });
+    all(".eb-cta", function (a) {
+      var t = a.querySelector("span");
+      t.textContent = t.textContent.replace(/₹\\d+/, "₹" + price);
+      a.href = a.href.replace(/(%%E2%%82%%B9)\\d+/, "$1" + price);
+    });
+  }
+  showOffer(Date.now());
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) showOffer(Date.now()); });%s""" % (
+        OFFER_START, json.dumps(PHASES), FULL_PRICE,
+        "" if LIVE else "\n  window.ebPreview = function (day) { showOffer(START + day * DAY + 1); };") if SHOW_OFFER else ""
     off = f'<span class="off">ഓഫർ: {round(100 - PRICE * 100 / FULL_PRICE)}% കുറവ്</span>' if FULL_PRICE else ""
     end_h = "ആദ്യത്തെ മാഗ്നറ്റ് ഉണ്ടാക്കാൻ റെഡിയാണോ?" if LIVE else "ബുക്ക് റെഡിയാക്കുകയാണ്"
     end_p = (f"മലയാളം ഇ-ബുക്ക്, ₹{PRICE}." if LIVE else "ഒരു മെസ്സേജ് അയച്ചിട്ടാൽ മതി. റെഡിയാകുമ്പോൾ ഞാൻ WhatsApp-ൽ അറിയിക്കാം.")
@@ -323,7 +341,7 @@ def page():
   <div class="b"><div class="eb-book"><div class="bk"><img src="{EB}cover.webp" alt="{e(BOOK['title'])} ഇ-ബുക്കിന്റെ കവർ" width="800" height="1131"></div>
     <img class="mg" src="{IMG}custom-photo-fridge-magnet-3-sm.webp" alt="" width="300" height="300"></div></div>
   <div class="c"><p>ഫോട്ടോ ഫ്രിഡ്ജ് മാഗ്നറ്റ് വീട്ടിൽ ഉണ്ടാക്കി എങ്ങനെ വിൽക്കാം? മെഷീൻ വാങ്ങുന്നത് മുതൽ ആദ്യത്തെ ഓർഡർ വരെ, ഞാൻ ചെയ്തു പഠിച്ചത് ഈ ബുക്കിലുണ്ട്.</p>
-    <div class="eb-price">{old}<b>₹{PRICE}</b>{off}</div>{until}
+    <div class="eb-price">{old}<b class="js-p">₹{PRICE}</b>{off}</div>{until}
     {cta()}{note}</div>
 </div></section>
 
@@ -375,7 +393,7 @@ def page():
   <p>ഈ പേജിലെയും ബുക്കിലെയും കണക്കുകൾ എഴുതിയ ആളുടെ അനുഭവത്തിൽ നിന്നുള്ളതാണ്. വരുമാനത്തിന് ഗ്യാരന്റി ഇല്ല. ഓരോരുത്തരുടെയും ഫലം വ്യത്യസ്തമായിരിക്കും.</p>
   <a href="/ml/">Clipit Store</a><a href="https://instagram.com/{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a>
 </div></footer>
-<div class="eb-bar" id="bar"><div>{old}<b>₹{PRICE}</b></div>{cta()}</div>
+<div class="eb-bar" id="bar"><div>{old}<b class="js-p">₹{PRICE}</b></div>{cta()}</div>
 <script>
 (function () {{
 {offer_js}
