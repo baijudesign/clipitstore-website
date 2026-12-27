@@ -11,7 +11,7 @@ import html, json, os, urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://clipitstore.in"
 WA = "917994016295"
-PIXEL_ID = ""   # Meta Pixel ID, e.g. "123456789012345". Empty = no tracking code.
+PIXEL_ID = "1166217972785443"   # Meta Pixel ID, e.g. "123456789012345". Empty = no tracking code.
 
 IMG = "/assets/img/products/"
 GALLERY = [("custom-photo-fridge-magnet-1", "Wedding couple photo printed on a square fridge magnet"),
@@ -341,7 +341,7 @@ def page(lang):
   }};
   window.addEventListener("scroll", onScroll, {{ passive: true }}); onScroll();
   document.querySelectorAll(".wa-order").forEach(function (a) {{
-    a.addEventListener("click", function () {{ if (window.fbq) fbq("track", "Contact"); }});
+    a.addEventListener("click", function () {{ if (window.fbq) fbq("track", "Lead"); }});
   }});
   document.querySelectorAll(".reel video").forEach(function (v) {{
     if (!("IntersectionObserver" in window)) return;
