@@ -1,25 +1,27 @@
 """Draws the ebook page's main headings as SVG shapes, one per word.
 
-    python3 _source/heading_shapes.py "<ML-KV Asif Bold.otf>"      (needs fonttools and uharfbuzz)
+    python3 _source/heading_shapes.py "<ML-KV Asif Bold.otf>" "<AnekMalayalam.ttf>"
+    (needs fonttools and uharfbuzz; Anek is the variable font from Google Fonts)
 
 ML-KV Asif Bold is a licensed font and this repo is public, so the font file must not be added here.
-Run this again whenever a heading in landing_ebook.py changes: it reads every hd("...") text there and
-writes heading_shapes.json. Texts in STACKS (question cards set as a "justified stack": one word per line, every
-line the same width) are drawn the same way in Anek Medium. landing_ebook.py also keeps each heading as real text for Google and screen readers.
+Run this again whenever a heading or question in landing_ebook.py changes: it reads every hd("...") text and the
+QUESTIONS there and writes heading_shapes.json. Questions are set as a "justified stack": every line the same width,
+in Anek Medium, the highlighted line in Anek ExtraBold. landing_ebook.py also keeps all of it as real text for Google
+and screen readers.
 """
-import io, json, os, re, sys
+import ast, io, json, os, re, sys
 
 import uharfbuzz as hb
 from fontTools.pens.basePen import BasePen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
-
-STACKS = ["ഇത് എനിക്ക് പറ്റിയ ബിസിനസ് ആണോ?"]
+from fontTools.varLib.instancer import instantiateVariableFont
 
 here = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(here, "landing_ebook.py"), encoding="utf-8").read()
 words = sorted({w for text in re.findall(r"""hd\(["'](.+?)["']\)""", src) for w in text.split()})
+questions = ast.literal_eval(re.search(r"^QUESTIONS = (\[.*?^\])", src, re.S | re.M)[1])
 
 
 
@@ -49,10 +51,8 @@ class PointsPen(BasePen):
             self._lineTo(self.start)
 
 
-def outliner(path):
+def outliner(font):
     """Returns draw(word) -> (advance, svg path, outline points), in units of 1/1000 em."""
-    font = TTFont(path)
-    font.flavor = None
     raw = io.BytesIO()
     font.save(raw)
     hbfont = hb.Font(hb.Face(raw.getvalue()))
@@ -76,7 +76,7 @@ def outliner(path):
     return draw
 
 
-heading = outliner(sys.argv[1])
+heading = outliner(TTFont(sys.argv[1]))
 shapes = {}
 for word in words:
     advance, path, _ = heading(word)
@@ -84,8 +84,8 @@ for word in words:
 
 # Cards are 3:4, drawn on a 300 x 400 canvas. Every line is equally wide and sits as close under the line above as it
 # can with GAP between the letters themselves (not between their boxes). The stack grows until MARGIN is left free.
-W, H, MARGIN, MAX_WIDTH, GAP = 300, 400, 34, 216, 5
-small = outliner(os.path.join(here, "../assets/fonts/anek-ml-500.woff2"))
+W, H, MARGIN, MAX_WIDTH, GAP = 300, 400, 34, 230, 5
+medium, bold = (outliner(instantiateVariableFont(TTFont(sys.argv[2]), {"wdth": 84, "wght": w})) for w in (500, 800))
 
 
 def stack(lines, width):
@@ -111,8 +111,8 @@ def stack(lines, width):
 
 
 stacks = {}
-for text in STACKS:
-    lines = [small(w)[1:] for w in text.split()]
+for text in questions:
+    lines = [bold(t.strip("*"))[1:] if t[0] == "*" else medium(t)[1:] for t in text.split("|")]
     width = MAX_WIDTH
     while stack(lines, width)[1] > H - 2 * MARGIN:
         width -= 1

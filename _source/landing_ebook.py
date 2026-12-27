@@ -39,18 +39,19 @@ OFFER_START = "2026-12-27"      # first day of the first round: set to the day s
 BOOK = {"title": "ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ്"}
 N_CH = 14   # chapters in the ebook
 
-# Questions the book answers. Never put the answer here.
+# Questions the book answers. Never put the answer here. "|" starts a new line on the card, *stars* mark the bold
+# highlighted line. After changing one run heading_shapes.py.
 QUESTIONS = [
-    "ഇത് എനിക്ക് പറ്റിയ ബിസിനസ് ആണോ?",
-    "കയ്യിലുള്ള ബജറ്റിൽ എങ്ങനെ തുടങ്ങാം?",
-    "മെഷീൻ വാങ്ങുമ്പോൾ പൈസ വെറുതെ പോകാതിരിക്കാൻ എന്ത് നോക്കണം?",
-    "ഒരു മാഗ്നറ്റിന് എത്ര വില ഇട്ടാൽ മുതലാകും?",
-    "ആദ്യത്തെ കസ്റ്റമറെ എവിടെ കണ്ടെത്തും?",
-    "സ്റ്റാളിൽ വന്ന കസ്റ്റമർ വാങ്ങാതെ പോകുന്നത് എന്തുകൊണ്ട്?",
-    "കമ്പനികളുടെ ബൾക്ക് ഓർഡറിന് എന്ത് റേറ്റ് പറയണം?",
-    "ലൈസൻസും GST‑യും എപ്പോഴാണ് നോക്കേണ്ടത്?",
-    "പണി കുറച്ച് വരുമാനം കൂട്ടാൻ എന്ത് ചെയ്യാം?",
-    "ആദ്യത്തെ 30 ദിവസം എന്ത്, ഏത് ക്രമത്തിൽ ചെയ്യണം?",
+    "ഇത്|എനിക്ക്|പറ്റിയ|*ബിസിനസ്*|ആണോ?",
+    "കയ്യിലുള്ള|*ബജറ്റിൽ*|എങ്ങനെ|തുടങ്ങാം?",
+    "മെഷീൻ|വാങ്ങുമ്പോൾ|*പൈസ*|വെറുതെ|പോകാതിരിക്കാൻ|എന്ത് നോക്കണം?",
+    "ഒരു മാഗ്നറ്റിന്|എത്ര|*വില*|ഇട്ടാൽ|മുതലാകും?",
+    "ആദ്യത്തെ|*കസ്റ്റമറെ*|എവിടെ|കണ്ടെത്തും?",
+    "സ്റ്റാളിൽ വന്ന|*കസ്റ്റമർ*|വാങ്ങാതെ|പോകുന്നത്|എന്തുകൊണ്ട്?",
+    "കമ്പനികളുടെ|*ബൾക്ക്*|ഓർഡറിന്|എന്ത് റേറ്റ്|പറയണം?",
+    "ലൈസൻസും|*GST-യും*|എപ്പോഴാണ്|നോക്കേണ്ടത്?",
+    "പണി കുറച്ച്|*വരുമാനം*|കൂട്ടാൻ|എന്ത് ചെയ്യാം?",
+    "ആദ്യത്തെ|*30 ദിവസം*|എന്ത്, ഏത്|ക്രമത്തിൽ|ചെയ്യണം?",
 ]
 
 SAMPLES = [("cost", "ഒരു ഓർഡറിന്റെ കണക്ക്"), ("ways", "വരുമാനം കൂട്ടാനുള്ള വഴികൾ"), ("plan", "30 ദിവസത്തെ പ്ലാൻ")]
@@ -174,7 +175,7 @@ html[lang="ml"] .eb p, html[lang="ml"] .eb-foot p { font-family: "Gayathri", "Ma
 .eb-q li::before { content: "?"; position: absolute; top: -.12em; right: .08em; font: 700 8.4rem/1 "Fredoka", sans-serif; color: rgba(255,255,255,.2); }
 .eb-q li { --p: #7C4DFF; --s: #4B1FD6; }
 .eb .eb-q li.st { padding: 0; } .eb-q li.st::before { content: none; }
-.eb-q .st svg { display: block; width: 100%; height: 100%; fill: currentColor; } .eb-q .st .hi { fill: #FFE066; }
+.eb-q .st svg { display: block; width: 100%; height: 100%; fill: currentColor; } .eb-q .st .hi { fill: #FFE066; } .eb-q .st:nth-child(5n+3) .hi { fill: #5B1FE0; }
 .eb-q li:nth-child(5n+2) { --p: #FF6FA8; --s: #D42A72; }
 .eb-q li:nth-child(5n+3) { --p: #FFD63A; --s: #FF9F38; color: var(--ink2); }
 .eb-q li:nth-child(5n+3)::before { color: rgba(255,255,255,.5); }
@@ -219,8 +220,9 @@ html[lang="ml"] .eb p, html[lang="ml"] .eb-foot p { font-family: "Gayathri", "Ma
 .eb-bar { position: fixed; inset: auto 12px calc(12px + env(safe-area-inset-bottom)); z-index: 60; max-width: 560px; margin: 0 auto; border-radius: 999px; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 14px 40px rgba(30,10,100,.3); padding: 8px 8px 8px 22px; display: none; align-items: center; justify-content: space-between; gap: 14px; }
 .eb-bar s { display: block; font: 600 .95rem/1.1 "Fredoka", sans-serif; color: #6B688F; }
 .eb-bar b { font: 700 1.6rem/1 "Fredoka", sans-serif; }
-.eb-bar .eb-cta { min-height: 50px; font-size: 1.08rem; padding: 8px 16px; flex: 1; max-width: 380px; box-shadow: none; }
+.eb-bar .eb-cta { min-height: 50px; font-size: clamp(.92rem, 4.4vw, 1.08rem); padding: 8px 12px; gap: 8px; white-space: nowrap; flex: 1; max-width: 380px; box-shadow: none; }
 .eb-bar.show { display: flex; }
+@media (max-width: 350px) { .eb-bar .eb-cta svg { display: none; } }
 
 @media (max-width: 1060px) {
   .eb-q li { font-size: 1.04rem; padding: 12px; border-radius: 22px; }
@@ -286,17 +288,15 @@ def hd(text):
     return f'<span class="eb-sr">{e(text)}</span><span class="eb-hd" aria-hidden="true">{svg}</span>'
 
 
-ACCENT = {"ബിസിനസ്"}   # words drawn in yellow on a stacked card
-
-
 def question_card(q):
-    """A question as plain text, or as a justified stack if heading_shapes.py has drawn it (its STACKS list)."""
-    lines = SHAPES["stacks"].get(q)
-    if not lines:
-        return f"<li>{e(q)}</li>"
-    paths = "".join(f'<path{" class=\"hi\"" if w in ACCENT else ""} transform="translate({x} {y}) scale({k})" d="{d}"/>'
-                    for w, (x, y, k, d) in zip(q.split(), lines))
-    return f'<li class="st"><span class="eb-sr">{e(q)}</span><svg viewBox="0 0 300 400" aria-hidden="true">{paths}</svg></li>'
+    """A question as a justified stack drawn by heading_shapes.py, with the same words as real text."""
+    text = q.replace("|", " ").replace("*", "")
+    if q not in SHAPES["stacks"]:
+        print("question has no shapes yet, run heading_shapes.py:", text)
+        return f"<li>{e(text)}</li>"
+    paths = "".join(f'<path{" class=hi" if line[0] == "*" else ""} transform="translate({x} {y}) scale({k})" d="{d}"/>'
+                    for line, (x, y, k, d) in zip(q.split("|"), SHAPES["stacks"][q]))
+    return f'<li class="st"><span class="eb-sr">{e(text)}</span><svg viewBox="0 0 300 400" aria-hidden="true">{paths}</svg></li>'
 
 
 def page():
