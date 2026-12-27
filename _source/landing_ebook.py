@@ -113,8 +113,10 @@ CSS = """
 .eb-hero .a, .eb-hero .c { grid-column: 1; } .eb-hero .a { align-self: end; } .eb-hero .c { align-self: start; position: relative; z-index: 2; }
 .eb-hero .b { grid-column: 2; grid-row: 1 / span 2; }
 .eb .eb-kind { display: inline-block; color: #fff; font: 600 1.02rem/1.4 "Anek ML Cond", sans-serif !important; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.32); margin-bottom: 18px; }
-.eb-hero h1 { font-size: clamp(2.7rem, 6.6vw, 4.7rem); line-height: 1.17 !important; text-wrap: balance; }
-.eb-hero h1 em { font-style: normal; color: var(--yellow); }
+.eb-hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.17 !important; text-wrap: balance; }
+.eb-hero h1 em { display: block; font-style: normal; color: var(--yellow); }
+.eb-hero .c .js-p { font-weight: 700; color: var(--yellow); }
+.eb-hero .c .eb-price .js-p { color: #fff; }
 .eb-hero .c p { color: #EEEBFF; max-width: 32em; }
 .eb-price { display: flex; align-items: baseline; gap: 12px; margin: 20px 0 18px; }
 .eb-price b { font: 700 3rem/1 "Fredoka", sans-serif; }
@@ -337,10 +339,10 @@ def page():
 <header class="eb-top"><div class="in"><a href="/ml/"><img src="/assets/img/logo.webp" alt="Clipit Store" width="180" height="180"></a><a href="#inside">ബുക്കിൽ എന്തൊക്കെ?</a></div></header>
 <main>
 <section class="eb-hero"><div class="eb-w">
-  <div class="a"><p class="eb-kind">മലയാളം ഇ-ബുക്ക്: {e(BOOK['title'])}</p><h1>ഒരു ഫോട്ടോയിൽ നിന്ന് <em>ഒരു ബിസിനസ്</em></h1></div>
+  <div class="a"><p class="eb-kind">മലയാളം ഇ-ബുക്ക്: {e(BOOK['title'])}</p><h1>പതിനായിരങ്ങൾ മുടക്കുന്നതിന് മുൻപ് <em>ആദ്യം ഇതൊന്ന് പഠിക്കൂ</em></h1></div>
   <div class="b"><div class="eb-book"><div class="bk"><img src="{EB}cover.webp" alt="{e(BOOK['title'])} ഇ-ബുക്കിന്റെ കവർ" width="800" height="1131"></div>
     <img class="mg" src="{IMG}custom-photo-fridge-magnet-3-sm.webp" alt="" width="300" height="300"></div></div>
-  <div class="c"><p>ഫോട്ടോ ഫ്രിഡ്ജ് മാഗ്നറ്റ് വീട്ടിൽ ഉണ്ടാക്കി എങ്ങനെ വിൽക്കാം? മെഷീൻ വാങ്ങുന്നത് മുതൽ ആദ്യത്തെ ഓർഡർ വരെ, ഞാൻ ചെയ്തു പഠിച്ചത് ഈ ബുക്കിലുണ്ട്.</p>
+  <div class="c"><p>ആദ്യമേ 30,000 – 40,000 രൂപ മുടക്കി റിസ്ക് എടുക്കേണ്ട. വെറും <span class="js-p">₹{PRICE}</span>-ന് ഈ ബുക്ക് വായിക്കൂ. ഫോട്ടോ ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ് നിങ്ങൾക്ക് പറ്റിയതാണോ എന്ന് എന്നിട്ട് തീരുമാനിക്കൂ.</p>
     <div class="eb-price">{old}<b class="js-p">₹{PRICE}</b>{off}</div>{until}
     {cta()}{note}</div>
 </div></section>
@@ -353,7 +355,7 @@ def page():
 
 <section><div class="eb-w eb-bento">
   <div class="ph"><img src="{IMG}custom-photo-fridge-magnet-2.webp" alt="ഫോട്ടോകൾ പ്രിന്റ് ചെയ്ത അഞ്ച് ചതുര ഫ്രിഡ്ജ് മാഗ്നറ്റുകൾ" width="800" height="800" loading="lazy"></div>
-  <div class="what"><h2>ഇതാണ് ആ ചെറിയ സാധനം</h2>
+  <div class="what"><h2>ഒരു ഫോട്ടോയിൽ നിന്ന് ഒരു ബിസിനസ്</h2>
     <p>കസ്റ്റമറുടെ സ്വന്തം ഫോട്ടോ വച്ച ഒരു കുഞ്ഞു ഫ്രിഡ്ജ് മാഗ്നറ്റ്.</p>
     <p>പിറന്നാൾ, കല്യാണം, ട്രിപ്പ്. ആളുകൾ ഇത് വാങ്ങുന്നത് ഒരു സാധനമായിട്ടല്ല, ഒരു ഓർമ്മയായിട്ടാണ്.</p>
     <p>ഇത് വീട്ടിൽ ഇരുന്ന് ഉണ്ടാക്കാം. എങ്ങനെ എന്നതാണ് ഈ ബുക്ക്.</p></div>
