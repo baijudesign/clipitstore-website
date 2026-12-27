@@ -20,6 +20,8 @@ INSTAGRAM = "clipitstore"
 PLACE_NAMES = True
 # Code from Search Console (HTML tag method). Paste only the content="..." value.
 GOOGLE_VERIFICATION = ""
+# Meta Pixel ("Clipit Store Pixel"). Empty string = no pixel code on the pages.
+META_PIXEL_ID = "1166217972785443"
 
 # ---------------------------------------------------------------- products
 def tiers(prices, quote_from=None):
@@ -242,10 +244,21 @@ ICON = {
 }
 
 # ---------------------------------------------------------------- layout
+# PageView on every page; Lead when someone taps a WhatsApp order/chat link to our number.
+PIXEL_SNIPPET = """<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','PIXELID');fbq('track','PageView');
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/WANUM"]');if(a&&window.fbq)fbq('track','Lead',{content_name:document.title});},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=PIXELID&ev=PageView&noscript=1"></noscript>
+""".replace("WANUM", WHATSAPP)
+
+
 def head(title, desc, path, image, root, extra_ld=None, alternates=True):
     url = lurl(path)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (extra_ld or []))
     verify = f'<meta name="google-site-verification" content="{GOOGLE_VERIFICATION}">\n' if GOOGLE_VERIFICATION else ""
+    pixel = PIXEL_SNIPPET.replace("PIXELID", META_PIXEL_ID) if META_PIXEL_ID else ""
     alt = "".join(f'<link rel="alternate" hreflang="{hl}" href="{SITE}{pre}{path}">\n'
                   for hl, pre in (("en", ""), ("ml", "/ml"), ("x-default", ""))) if alternates else ""
     return f"""<!DOCTYPE html>
@@ -271,7 +284,7 @@ def head(title, desc, path, image, root, extra_ld=None, alternates=True):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/css/style.css">
-{ld}</head>
+{ld}{pixel}</head>
 <body>
 """
 
