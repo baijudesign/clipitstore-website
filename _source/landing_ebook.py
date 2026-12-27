@@ -41,7 +41,7 @@ QUESTIONS = [
     "ആദ്യത്തെ കസ്റ്റമറെ എവിടെ കണ്ടെത്തും?",
     "സ്റ്റാളിൽ വന്ന കസ്റ്റമർ വാങ്ങാതെ പോകുന്നത് എന്തുകൊണ്ട്?",
     "കമ്പനികളുടെ ബൾക്ക് ഓർഡറിന് എന്ത് റേറ്റ് പറയണം?",
-    "ലൈസൻസും GST-യും എപ്പോഴാണ് നോക്കേണ്ടത്?",
+    "ലൈസൻസും GST‑യും എപ്പോഴാണ് നോക്കേണ്ടത്?",
     "പണി കുറച്ച് വരുമാനം കൂട്ടാൻ എന്ത് ചെയ്യാം?",
     "ആദ്യത്തെ 30 ദിവസം എന്ത്, ഏത് ക്രമത്തിൽ ചെയ്യണം?",
 ]
@@ -118,12 +118,15 @@ CSS = """
 .eb-two > img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
 .eb-two p + p, .eb-letter p + p { margin-top: 14px; }
 .eb .eb-letter { background: var(--yellow-soft); }
-.eb-letter .eb-w { max-width: 760px; }
+.eb-letter .eb-w { grid-template-columns: 1.25fr 1fr; }
+.eb-letter .mach { aspect-ratio: auto; border-radius: 0; mix-blend-mode: multiply; }
 .eb-letter p { font-size: 1.16rem; }
 .eb-letter .q { font-family: "Anek ML Cond", sans-serif; font-weight: 700; font-size: clamp(1.35rem, 3.4vw, 1.75rem); line-height: 1.5; color: var(--navy); margin: 18px 0; }
 .eb-letter .sig { font-weight: 700; color: var(--navy); font-family: "Anek ML Cond", sans-serif; }
-.eb-q { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin: 26px 0 36px; border-top: 2px solid var(--navy); }
-.eb-q li { padding: 18px 0; border-bottom: 1px solid #C9CDE2; font-weight: 700; font-size: 1.25rem; line-height: 1.45; }
+.eb-q { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: 28px 0 38px; }
+.eb-q li { aspect-ratio: 3 / 4; border-radius: 22px; padding: 18px; display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-weight: 700; font-size: 1.32rem; line-height: 1.42; background: var(--navy); color: #fff; }
+.eb-q li:nth-child(3n+2) { background: var(--yellow); color: var(--navy); }
+.eb-q li:nth-child(3n) { background: var(--yellow-soft); color: var(--navy); }
 .eb .eb-peek { background: var(--navy); color: #fff; }
 .eb-peek p { color: #DCE1FF; }
 .eb-pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 30px; }
@@ -153,12 +156,18 @@ CSS = """
 .eb-bar b { font: 700 1.6rem/1 "Fredoka", sans-serif; }
 .eb-bar .eb-cta { min-height: 50px; font-size: 1.08rem; padding: 8px 16px; flex: 1; max-width: 420px; }
 .eb-bar.show { display: flex; }
+@media (max-width: 1040px) {
+  .eb-q li { font-size: 1.12rem; padding: 12px; }
+}
 @media (max-width: 800px) {
   .eb section { padding: 52px 0; }
   .eb .eb-hero { padding: 30px 0 44px; }
-  .eb-hero .eb-w, .eb-two, .eb-q { grid-template-columns: minmax(0, 1fr); }
+  .eb-hero .eb-w, .eb-two, .eb-letter .eb-w { grid-template-columns: minmax(0, 1fr); }
   .eb-hero .a, .eb-hero .b, .eb-hero .c { grid-column: 1; grid-row: auto; }
   .eb-hero .eb-w { gap: 22px; }
+  .eb-q { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .eb-q li { padding: 14px; font-size: clamp(1.12rem, 5vw, 1.6rem); }
+  .eb-letter .mach { max-width: 300px; margin: 0 auto; }
   .eb-book { width: 212px; }
   .eb-two { gap: 28px; }
   .eb-hero .eb-cta, #inside .eb-cta, .eb-end .eb-cta { width: 100%; }
@@ -262,13 +271,14 @@ def page():
     <p>ഇത് വീട്ടിൽ ഇരുന്ന് ഉണ്ടാക്കാം. എങ്ങനെ എന്നതാണ് ഈ ബുക്ക്.</p></div>
 </div></section>
 
-<section class="eb-letter"><div class="eb-w">
-  <h2>എന്തിനാണ് ഞാൻ ഇത് എഴുതിയത്?</h2>
+<section class="eb-letter"><div class="eb-w eb-two">
+  <div>  <h2>എന്തിനാണ് ഞാൻ ഇത് എഴുതിയത്?</h2>
   <p>ഞാൻ തുടങ്ങുമ്പോൾ ചോദിക്കാൻ ആരുമുണ്ടായിരുന്നില്ല.</p>
   <p class="q">ഏത് മെഷീൻ? ഏത് പേപ്പർ? എത്ര രൂപയ്ക്ക് വിൽക്കണം? എവിടെ വിൽക്കണം?</p>
   <p>ഓരോന്നും പലരോടും ചോദിച്ചും, തെറ്റിയും തിരുത്തിയുമാണ് ഞാൻ പഠിച്ചെടുത്തത്. ആ വഴി നിങ്ങൾക്ക് എളുപ്പമാക്കാനാണ് ഈ ബുക്ക്.</p>
   <p>കേട്ടറിഞ്ഞ കാര്യങ്ങളല്ല. ഞാൻ ചെയ്തു നോക്കിയ രീതികളും എന്റെ സ്വന്തം കണക്കുകളുമാണ് ഇതിലുള്ളത്.</p>
-  <p class="sig">Clipit Store</p>
+  <p class="sig">Clipit Store</p></div>
+  <img class="mach" src="{EB}machine.webp" alt="ഫ്രിഡ്ജ് മാഗ്നറ്റ് പ്രസ് ചെയ്യുന്ന മെഷീൻ" width="708" height="883" loading="lazy">
 </div></section>
 
 <section id="inside"><div class="eb-w">
