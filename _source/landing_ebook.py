@@ -173,6 +173,8 @@ html[lang="ml"] .eb p, html[lang="ml"] .eb-foot p { font-family: "Gayathri", "Ma
 .eb-q li:hover { transform: translateY(-6px) rotate(-1deg); }
 .eb-q li::before { content: "?"; position: absolute; top: -.12em; right: .08em; font: 700 8.4rem/1 "Fredoka", sans-serif; color: rgba(255,255,255,.2); }
 .eb-q li { --p: #7C4DFF; --s: #4B1FD6; }
+.eb .eb-q li.st { padding: 0; } .eb-q li.st::before { content: none; }
+.eb-q .st svg { display: block; width: 100%; height: 100%; fill: currentColor; } .eb-q .st .hi { fill: #FFE066; }
 .eb-q li:nth-child(5n+2) { --p: #FF6FA8; --s: #D42A72; }
 .eb-q li:nth-child(5n+3) { --p: #FFD63A; --s: #FF9F38; color: var(--ink2); }
 .eb-q li:nth-child(5n+3)::before { color: rgba(255,255,255,.5); }
@@ -284,10 +286,23 @@ def hd(text):
     return f'<span class="eb-sr">{e(text)}</span><span class="eb-hd" aria-hidden="true">{svg}</span>'
 
 
+ACCENT = {"ബിസിനസ്"}   # words drawn in yellow on a stacked card
+
+
+def question_card(q):
+    """A question as plain text, or as a justified stack if heading_shapes.py has drawn it (its STACKS list)."""
+    lines = SHAPES["stacks"].get(q)
+    if not lines:
+        return f"<li>{e(q)}</li>"
+    paths = "".join(f'<path{" class=\"hi\"" if w in ACCENT else ""} transform="translate({x} {y}) scale({k})" d="{d}"/>'
+                    for w, (x, y, k, d) in zip(q.split(), lines))
+    return f'<li class="st"><span class="eb-sr">{e(q)}</span><svg viewBox="0 0 300 400" aria-hidden="true">{paths}</svg></li>'
+
+
 def page():
     title = "ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ്: മലയാളം ഇ-ബുക്ക് | Clipit Store"
     desc = "2x2 ഫോട്ടോ ഫ്രിഡ്ജ് മാഗ്നറ്റ് വീട്ടിൽ ഉണ്ടാക്കി വിൽക്കാൻ അനുഭവത്തിൽ നിന്ന് എഴുതിയ ഒരു മലയാളം ഗൈഡ്."
-    questions = "".join(f"<li>{e(q)}</li>" for q in QUESTIONS)
+    questions = "".join(question_card(q) for q in QUESTIONS)
     pages = "".join(
         f'<figure><img src="{EB}page-{k}.webp" alt="ബുക്കിലെ ഒരു പേജ്: {e(c)}" width="600" height="810" loading="lazy"></figure>'
         for k, c in SAMPLES)
