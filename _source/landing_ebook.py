@@ -89,6 +89,9 @@ WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
 ICON = "" if (LIVE and BUY_URL) else WA_ICON
 
 CSS = """
+/* RIT Bahadur (SIL OFL, assets/fonts/rit-bahadur-LICENSE.txt): headings, cards and buttons on this page only. It has one weight and is narrow, so it is scaled up; Latin and digits use Fredoka, tiny labels use Manjari. */
+@font-face { font-family: "RIT Bahadur"; font-weight: 100 900; font-display: swap; size-adjust: 138%; unicode-range: U+0020, U+0D00-0D7F, U+200C-200D, U+25CC; src: url(/assets/fonts/rit-bahadur-bold.woff2) format("woff2"); }
+html[lang="ml"] body, html[lang="ml"] .eb h1, html[lang="ml"] .eb h2, html[lang="ml"] .eb h3, html[lang="ml"] .eb .btn, html[lang="ml"] .eb .eyebrow { font-family: "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif; }
 .eb { --ink2: #15123F; --vio: #6A35FF; --pink: #FF5C9E; --cy: #1FC3F0; --org: #FF9A3D; background: #fff; color: var(--ink2); }
 .eb-w { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 .eb h2 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); line-height: 1.24 !important; text-wrap: balance; margin-bottom: 12px; }
@@ -101,7 +104,7 @@ CSS = """
 .eb-top { position: fixed; inset: 14px 0 auto; z-index: 50; pointer-events: none; }
 .eb-top .in { pointer-events: auto; width: min(1100px, calc(100% - 28px)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 4px 16px; border-radius: 999px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 8px 30px rgba(20,10,80,.18), inset 0 0 0 1px rgba(255,255,255,.7); }
 .eb-top img { height: 58px; width: auto; }
-.eb-top a:last-child { font: 700 1.02rem/1.2 "Anek ML Cond", sans-serif; padding: 14px 20px; border-radius: 999px; background: var(--ink2); color: #fff; }
+.eb-top a:last-child { font: 700 1.02rem/1.2 "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif; padding: 14px 20px; border-radius: 999px; background: var(--ink2); color: #fff; }
 
 /* hero */
 .eb .eb-hero { color: #fff; overflow: hidden; padding: 128px 0 150px; background:
@@ -112,7 +115,7 @@ CSS = """
 .eb-hero .eb-w { display: grid; grid-template-columns: 1.12fr .88fr; gap: 20px 56px; align-items: center; }
 .eb-hero .a, .eb-hero .c { grid-column: 1; } .eb-hero .a { align-self: end; } .eb-hero .c { align-self: start; position: relative; z-index: 2; }
 .eb-hero .b { grid-column: 2; grid-row: 1 / span 2; }
-.eb .eb-kind { display: inline-block; color: #fff; font: 600 1.02rem/1.4 "Anek ML Cond", sans-serif !important; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.32); margin-bottom: 18px; }
+.eb .eb-kind { display: inline-block; color: #fff; font: 600 1.02rem/1.4 "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif !important; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.32); margin-bottom: 18px; }
 .eb-hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.17 !important; text-wrap: balance; }
 .eb-hero h1 em { display: block; font-style: normal; color: var(--yellow); }
 .eb-hero .c .js-p { font-weight: 700; color: var(--yellow); }
@@ -121,10 +124,10 @@ CSS = """
 .eb-price { display: flex; align-items: baseline; gap: 12px; margin: 20px 0 18px; }
 .eb-price b { font: 700 3rem/1 "Fredoka", sans-serif; }
 .eb-price s { font: 600 1.6rem/1 "Fredoka", sans-serif; color: #D5CEFF; }
-.eb-price .off { align-self: center; padding: 7px 14px; border-radius: 999px; background: #fff; color: #C21F66; font: 700 1.05rem/1.2 "Anek ML Cond", sans-serif; }
-.eb .eb-hero .eb-until { font: 500 1.08rem/1.5 "Anek ML Cond", sans-serif !important; color: #fff; margin: -4px 0 18px; }
+.eb-price .off { align-self: center; padding: 7px 14px; border-radius: 999px; background: #fff; color: #C21F66; font: 700 1.05rem/1.2 "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif; }
+.eb .eb-hero .eb-until { font: 400 1.02rem/1.6 "Manjari", sans-serif !important; color: #fff; margin: -4px 0 18px; }
 .eb-until b { color: var(--yellow); }
-.eb-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 62px; padding: 12px 32px; border-radius: 999px; background: linear-gradient(100deg, #FFD83D, #FFB52E 55%, var(--org)); color: var(--ink2); font: 800 1.26rem/1.3 "Anek ML Cond", sans-serif; text-align: center; box-shadow: 0 14px 34px rgba(255,150,40,.42), inset 0 1px 0 rgba(255,255,255,.7); transition: transform .2s, box-shadow .2s; }
+.eb-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 62px; padding: 12px 32px; border-radius: 999px; background: linear-gradient(100deg, #FFD83D, #FFB52E 55%, var(--org)); color: var(--ink2); font: 800 1.26rem/1.3 "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif; text-align: center; box-shadow: 0 14px 34px rgba(255,150,40,.42), inset 0 1px 0 rgba(255,255,255,.7); transition: transform .2s, box-shadow .2s; }
 .eb-cta:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(255,150,40,.55), inset 0 1px 0 rgba(255,255,255,.7); }
 .eb-cta svg { width: 24px; height: 24px; flex: none; }
 .eb .eb-note { font-size: .98rem; margin-top: 14px; }
@@ -140,7 +143,7 @@ CSS = """
 .eb .eb-facts { padding: 0; margin-top: -72px; z-index: 3; }
 .eb-facts ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 30px; background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 24px 60px rgba(50,20,140,.18); padding: 30px 12px; text-align: center; }
 .eb-facts li { padding: 0 12px; } .eb-facts li + li { border-inline-start: 1px solid #E3DFF7; }
-.eb-facts b { display: block; font: 700 clamp(1.5rem, 4.4vw, 2.7rem)/1.25 "Fredoka", "Anek ML Cond", sans-serif; background: linear-gradient(95deg, var(--vio), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eb-facts b { display: block; font: 700 clamp(1.5rem, 4.4vw, 2.7rem)/1.25 "Fredoka", "RIT Bahadur", "Anek ML Cond", sans-serif; background: linear-gradient(95deg, var(--vio), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .eb-facts span { display: block; font-weight: 500; line-height: 1.35; }
 
 /* bento */
@@ -153,15 +156,15 @@ CSS = """
 .eb-bento .what { grid-column: span 7; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, #FFF1B8, #FFD9C2 55%, #FFC6DE); }
 .eb-bento .what p { color: #4A2F4C; font-size: 1.16rem; }
 .eb-bento .why { grid-column: span 7; background: linear-gradient(140deg, #ECE6FF, #DDF3FF); }
-.eb-bento .why .q { font: 700 clamp(1.35rem, 2.6vw, 1.75rem)/1.5 "Anek ML Cond", sans-serif !important; color: var(--vio); margin: 16px 0; }
-.eb-bento .why .sig { font: 700 1.1rem "Anek ML Cond", sans-serif !important; color: var(--ink2); }
+.eb-bento .why .q { font: 700 clamp(1.35rem, 2.6vw, 1.75rem)/1.5 "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif !important; color: var(--vio); margin: 16px 0; }
+.eb-bento .why .sig { font: 700 1.1rem "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif !important; color: var(--ink2); }
 .eb-bento .ma { grid-column: span 5; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #fff 0 30%, #E6F6FF 62%, #D9CCFF); }
 .eb-bento .ma img { width: auto; max-height: 420px; mix-blend-mode: multiply; }
 
 /* questions */
 .eb .eb-ask { background: radial-gradient(50% 40% at 0 10%, #FFE3F0, transparent), radial-gradient(50% 40% at 100% 90%, #DDF4FF, transparent), #F8F6FF; }
 .eb-q { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: 38px 0 44px; }
-.eb-q li { aspect-ratio: 3 / 4; border-radius: 28px; padding: 18px; display: flex; align-items: flex-end; text-wrap: balance; font: 700 1.36rem/1.4 "Anek ML Cond", sans-serif; color: #fff; position: relative; overflow: hidden; background: linear-gradient(155deg, var(--p), var(--s)); box-shadow: 0 18px 34px -12px var(--s); transition: transform .25s; }
+.eb-q li { aspect-ratio: 3 / 4; border-radius: 28px; padding: 18px; display: flex; align-items: flex-end; text-wrap: balance; font: 700 1.36rem/1.4 "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif; color: #fff; position: relative; overflow: hidden; background: linear-gradient(155deg, var(--p), var(--s)); box-shadow: 0 18px 34px -12px var(--s); transition: transform .25s; }
 .eb-q li:hover { transform: translateY(-6px) rotate(-1deg); }
 .eb-q li::before { content: "?"; position: absolute; top: -.12em; right: .08em; font: 700 8.4rem/1 "Fredoka", sans-serif; color: rgba(255,255,255,.2); }
 .eb-q li { --p: #7C4DFF; --s: #4B1FD6; }
@@ -184,7 +187,7 @@ CSS = """
 /* who */
 .eb-for { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 38px; text-align: start; }
 .eb-for li { border-radius: 28px; padding: 26px 24px; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(140deg, var(--vio), var(--pink), var(--org)) border-box; border: 2px solid transparent; }
-.eb-for b { display: block; font: 700 1.38rem/1.35 "Anek ML Cond", sans-serif; margin-bottom: 8px; }
+.eb-for b { display: block; font: 700 1.38rem/1.35 "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif; margin-bottom: 8px; }
 .eb-not { margin-top: 20px; border-radius: 28px; padding: 30px 32px; background: #F3F1FB; display: grid; grid-template-columns: .8fr 1fr 1fr; gap: 28px; text-align: start; align-items: start; }
 .eb-not h3 { font-size: 1.55rem; }
 
@@ -193,7 +196,7 @@ CSS = """
 .eb-faq .eb-w { max-width: 820px; }
 .eb-faq details { border-radius: 22px; background: #F6F4FF; margin-top: 12px; transition: background .2s; }
 .eb-faq details[open] { background: linear-gradient(130deg, #EDE6FF, #E1F4FF); }
-.eb-faq summary { cursor: pointer; padding: 20px 24px; font: 700 1.2rem/1.45 "Anek ML Cond", sans-serif; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.eb-faq summary { cursor: pointer; padding: 20px 24px; font: 700 1.2rem/1.45 "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .eb-faq summary::-webkit-details-marker { display: none; }
 .eb-faq summary::after { content: "+"; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--vio); color: #fff; font: 600 1.4rem/1 "Fredoka", sans-serif; }
 .eb-faq details[open] summary::after { content: "−"; }
@@ -240,6 +243,9 @@ CSS = """
 }
 @media (max-width: 520px) { .eb-for { grid-template-columns: 1fr; gap: 12px; } .eb-for li { padding: 20px 22px; } }
 @media (prefers-reduced-motion: reduce) { .eb-book .bk { animation: none; } .eb * { transition: none !important; } }
+.eb-facts span, .eb-facts div, .eb-facts li, .eb-bento .why .sig, .eb footer a, .eb-foot a { font-family: "Manjari", sans-serif !important; }
+.eb a.eb-cta { font-size: 1.42rem; }
+.eb-facts b { font-family: "Fredoka", "RIT Bahadur", sans-serif !important; }
 """
 
 
@@ -333,6 +339,7 @@ def page():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="preload" href="/assets/fonts/rit-bahadur-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>
 {lds}{pixel()}</head>
 <body class="eb">
