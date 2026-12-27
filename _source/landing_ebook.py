@@ -30,6 +30,12 @@ BUY_URL = ""                    # payment page link, when there is one
 PRICE = 389                     # offer price in rupees (Baiju, 2026-12-27)
 FULL_PRICE = 999                # shown struck out; 0 = no offer
 
+# Offer rounds: each lasts OFFER_DAYS, and the next one starts by itself the day after (India time).
+# The page says the offer may be renewed, because it is. Do not add "last chance" or "price goes up" wording
+# unless the price really goes back to FULL_PRICE between rounds.
+OFFER_START = "2026-12-27"      # first day of the first round: set to the day sales start
+OFFER_DAYS = 15                 # 0 = no last date shown
+
 BOOK = {"title": "ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ്"}
 N_CH = 14   # chapters in the ebook
 
@@ -57,6 +63,8 @@ NOT_FOR = ["ഒന്നും ചെയ്യാതെ പൈസ വരണം �
            "ആദ്യ മാസം തന്നെ വലിയ ലാഭം വേണം എന്നാണെങ്കിൽ. ഞാൻ അങ്ങനെ ഒരു ഉറപ്പ് തരുന്നില്ല."]
 
 LIVE = STATUS == "live"
+# The last date only means something once people can buy. SHOW_OFFER=1 shows it in a preview.
+SHOW_OFFER = bool(OFFER_DAYS and FULL_PRICE and (LIVE or os.environ.get("SHOW_OFFER")))
 CTA = f"₹{PRICE}-ന് ബുക്ക് വാങ്ങൂ" if LIVE else "റെഡിയാകുമ്പോൾ അറിയിക്കൂ"
 CTA_NOTE = "" if LIVE else "WhatsApp തുറക്കും. മെസ്സേജ് അയച്ചാൽ മതി, ഇപ്പോൾ പൈസ വേണ്ട."
 MSG = ("ഹലോ Clipit Store, എനിക്ക് ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ് ഇ-ബുക്ക് വാങ്ങണം." if LIVE else
@@ -112,6 +120,8 @@ CSS = """
 .eb-price b { font: 700 3rem/1 "Fredoka", sans-serif; }
 .eb-price s { font: 600 1.6rem/1 "Fredoka", sans-serif; color: #D5CEFF; }
 .eb-price .off { align-self: center; padding: 7px 14px; border-radius: 999px; background: #fff; color: #C21F66; font: 700 1.05rem/1.2 "Anek ML Cond", sans-serif; }
+.eb .eb-hero .eb-until { font: 500 1.08rem/1.5 "Anek ML Cond", sans-serif !important; color: #fff; margin: -4px 0 18px; }
+.eb-until b { color: var(--yellow); }
 .eb-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 62px; padding: 12px 32px; border-radius: 999px; background: linear-gradient(100deg, #FFD83D, #FFB52E 55%, var(--org)); color: var(--ink2); font: 800 1.26rem/1.3 "Anek ML Cond", sans-serif; text-align: center; box-shadow: 0 14px 34px rgba(255,150,40,.42), inset 0 1px 0 rgba(255,255,255,.7); transition: transform .2s, box-shadow .2s; }
 .eb-cta:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(255,150,40,.55), inset 0 1px 0 rgba(255,255,255,.7); }
 .eb-cta svg { width: 24px; height: 24px; flex: none; }
@@ -269,6 +279,14 @@ def page():
     robots = "" if LIVE else '<meta name="robots" content="noindex">\n'
     note = f'<p class="eb-note">{e(CTA_NOTE)}</p>' if CTA_NOTE else ""
     old = f'<s aria-label="യഥാർത്ഥ വില {FULL_PRICE} രൂപ">₹{FULL_PRICE}</s>' if FULL_PRICE else ""
+    until = '<p class="eb-until" hidden>ഈ ഓഫർ <b></b> വരെ. അതിനുശേഷം ഓഫർ പുതുക്കുകയോ മാറ്റുകയോ ചെയ്യാം.</p>' if SHOW_OFFER else ""
+    offer_js = f"""
+  var start = Date.parse("{OFFER_START}T00:00:00+05:30"), DAY = 864e5, len = {OFFER_DAYS} * DAY;
+  var round = Math.max(0, Math.floor((Date.now() - start) / len));
+  var last = new Date(start + (round + 1) * len - DAY / 2);
+  var box = document.querySelector(".eb-until");
+  box.querySelector("b").textContent = new Intl.DateTimeFormat("ml-IN", {{ day: "numeric", month: "long", timeZone: "Asia/Kolkata" }}).format(last);
+  box.hidden = false;""" if SHOW_OFFER else ""
     off = f'<span class="off">ഓഫർ: {round(100 - PRICE * 100 / FULL_PRICE)}% കുറവ്</span>' if FULL_PRICE else ""
     end_h = "ആദ്യത്തെ മാഗ്നറ്റ് ഉണ്ടാക്കാൻ റെഡിയാണോ?" if LIVE else "ബുക്ക് റെഡിയാക്കുകയാണ്"
     end_p = (f"മലയാളം ഇ-ബുക്ക്, ₹{PRICE}." if LIVE else "ഒരു മെസ്സേജ് അയച്ചിട്ടാൽ മതി. റെഡിയാകുമ്പോൾ ഞാൻ WhatsApp-ൽ അറിയിക്കാം.")
@@ -305,7 +323,7 @@ def page():
   <div class="b"><div class="eb-book"><div class="bk"><img src="{EB}cover.webp" alt="{e(BOOK['title'])} ഇ-ബുക്കിന്റെ കവർ" width="800" height="1131"></div>
     <img class="mg" src="{IMG}custom-photo-fridge-magnet-3-sm.webp" alt="" width="300" height="300"></div></div>
   <div class="c"><p>ഫോട്ടോ ഫ്രിഡ്ജ് മാഗ്നറ്റ് വീട്ടിൽ ഉണ്ടാക്കി എങ്ങനെ വിൽക്കാം? മെഷീൻ വാങ്ങുന്നത് മുതൽ ആദ്യത്തെ ഓർഡർ വരെ, ഞാൻ ചെയ്തു പഠിച്ചത് ഈ ബുക്കിലുണ്ട്.</p>
-    <div class="eb-price">{old}<b>₹{PRICE}</b>{off}</div>
+    <div class="eb-price">{old}<b>₹{PRICE}</b>{off}</div>{until}
     {cta()}{note}</div>
 </div></section>
 
@@ -360,6 +378,7 @@ def page():
 <div class="eb-bar" id="bar"><div>{old}<b>₹{PRICE}</b></div>{cta()}</div>
 <script>
 (function () {{
+{offer_js}
   var bar = document.getElementById("bar");
   var hero = document.querySelector(".eb-hero"), end = document.querySelector(".eb-end");
   function onScroll() {{

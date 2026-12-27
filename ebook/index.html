@@ -54,6 +54,8 @@
 .eb-price b { font: 700 3rem/1 "Fredoka", sans-serif; }
 .eb-price s { font: 600 1.6rem/1 "Fredoka", sans-serif; color: #D5CEFF; }
 .eb-price .off { align-self: center; padding: 7px 14px; border-radius: 999px; background: #fff; color: #C21F66; font: 700 1.05rem/1.2 "Anek ML Cond", sans-serif; }
+.eb .eb-hero .eb-until { font: 500 1.08rem/1.5 "Anek ML Cond", sans-serif !important; color: #fff; margin: -4px 0 18px; }
+.eb-until b { color: var(--yellow); }
 .eb-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 62px; padding: 12px 32px; border-radius: 999px; background: linear-gradient(100deg, #FFD83D, #FFB52E 55%, var(--org)); color: var(--ink2); font: 800 1.26rem/1.3 "Anek ML Cond", sans-serif; text-align: center; box-shadow: 0 14px 34px rgba(255,150,40,.42), inset 0 1px 0 rgba(255,255,255,.7); transition: transform .2s, box-shadow .2s; }
 .eb-cta:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(255,150,40,.55), inset 0 1px 0 rgba(255,255,255,.7); }
 .eb-cta svg { width: 24px; height: 24px; flex: none; }
@@ -241,6 +243,7 @@ document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.c
 <div class="eb-bar" id="bar"><div><s aria-label="യഥാർത്ഥ വില 999 രൂപ">₹999</s><b>₹389</b></div><a class="eb-cta" href="https://wa.me/917994016295?text=%E0%B4%B9%E0%B4%B2%E0%B5%8B%20Clipit%20Store%2C%20%E0%B4%AB%E0%B5%8D%E0%B4%B0%E0%B4%BF%E0%B4%A1%E0%B5%8D%E0%B4%9C%E0%B5%8D%20%E0%B4%AE%E0%B4%BE%E0%B4%97%E0%B5%8D%E0%B4%A8%E0%B4%B1%E0%B5%8D%E0%B4%B1%E0%B5%8D%20%E0%B4%AC%E0%B4%BF%E0%B4%B8%E0%B4%BF%E0%B4%A8%E0%B4%B8%E0%B5%8D%20%E0%B4%87-%E0%B4%AC%E0%B5%81%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%8D%20%E0%B4%B1%E0%B5%86%E0%B4%A1%E0%B4%BF%E0%B4%AF%E0%B4%BE%E0%B4%95%E0%B5%81%E0%B4%AE%E0%B5%8D%E0%B4%AA%E0%B5%8B%E0%B5%BE%20%E0%B4%8E%E0%B4%A8%E0%B5%8D%E0%B4%A8%E0%B5%86%20%E0%B4%85%E0%B4%B1%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%A3%E0%B5%87." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg><span>റെഡിയാകുമ്പോൾ അറിയിക്കൂ</span></a></div>
 <script>
 (function () {
+
   var bar = document.getElementById("bar");
   var hero = document.querySelector(".eb-hero"), end = document.querySelector(".eb-end");
   function onScroll() {
