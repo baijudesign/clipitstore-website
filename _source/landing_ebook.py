@@ -266,6 +266,26 @@ document.addEventListener('click',function(ev){{if(ev.target.closest&&ev.target.
 """
 
 
+# ML-KV Asif Bold (headings) and ML-KV-Lavanya (paragraphs) are licensed fonts: "All rights reserved", Veerankutty.
+# This repo is public, so their files must NOT be committed. KV_FONTS=<folder> builds a private preview with them
+# (woff2 files embedded); the normal build uses the free RIT Bahadur and Manjari.
+KV_FONTS = os.environ.get("KV_FONTS", "")
+if KV_FONTS:
+    import base64
+
+    def _face(name, file, extra):
+        with open(os.path.join(KV_FONTS, file), "rb") as f:
+            data = base64.b64encode(f.read()).decode()
+        return (f'@font-face {{ font-family: "{name}"; font-weight: 100 900; {extra} '
+                f'src: url(data:font/woff2;base64,{data}) format("woff2"); }}\n')
+
+    ML = "unicode-range: U+0020-0022, U+0027-002C, U+002E-002F, U+003A-003F, U+0D00-0D7F, U+200C-200D;"
+    CSS = CSS.replace('"RIT Bahadur", "Fredoka", "Anek', '"ML-KV Asif", "Fredoka", "Anek')
+    CSS = CSS.replace('"Fredoka", "RIT Bahadur"', '"Fredoka", "ML-KV Asif"')
+    CSS = CSS.replace('"Manjari"', '"ML-KV Lavanya", "Manjari"')
+    CSS = (_face("ML-KV Asif", "asif-bold.woff2", ML) + _face("ML-KV Lavanya", "lavanya-unicode.woff2", "size-adjust: 118%; " + ML)
+           + CSS + 'html[lang="ml"] .eb p, html[lang="ml"] .eb-foot p { font-family: "ML-KV Lavanya", "Manjari", sans-serif; }\n')
+
 def page():
     title = "ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ്: മലയാളം ഇ-ബുക്ക് | Clipit Store"
     desc = "2x2 ഫോട്ടോ ഫ്രിഡ്ജ് മാഗ്നറ്റ് വീട്ടിൽ ഉണ്ടാക്കി വിൽക്കാൻ അനുഭവത്തിൽ നിന്ന് എഴുതിയ ഒരു മലയാളം ഗൈഡ്."
