@@ -10,7 +10,7 @@ line the same width) are drawn the same way in Anek Medium. landing_ebook.py als
 import io, json, os, re, sys
 
 import uharfbuzz as hb
-from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.basePen import BasePen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
@@ -23,8 +23,34 @@ words = sorted({w for text in re.findall(r"""hd\(["'](.+?)["']\)""", src) for w 
 
 
 
+class PointsPen(BasePen):
+    """Collects points close together along the outline, to measure the real space between two lines."""
+
+    def __init__(self, glyphs):
+        super().__init__(glyphs)
+        self.points = []
+
+    def _moveTo(self, p):
+        self.start = p
+
+    def _lineTo(self, p):
+        a = self._getCurrentPoint()
+        self.points += [(a[0] + (p[0] - a[0]) * i / 40, a[1] + (p[1] - a[1]) * i / 40) for i in range(41)]
+
+    def _curveToOne(self, b, c, d):
+        a = self._getCurrentPoint()
+        for i in range(25):
+            t = i / 24
+            u = 1 - t
+            self.points.append(tuple(u**3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t**3 * d[k] for k in (0, 1)))
+
+    def _closePath(self):
+        if self._getCurrentPoint() != self.start:
+            self._lineTo(self.start)
+
+
 def outliner(path):
-    """Returns draw(word) -> (advance, svg path, ink box), in units of 1/1000 em."""
+    """Returns draw(word) -> (advance, svg path, outline points), in units of 1/1000 em."""
     font = TTFont(path)
     font.flavor = None
     raw = io.BytesIO()
@@ -37,7 +63,7 @@ def outliner(path):
         buf.add_str(word)
         buf.guess_segment_properties()
         hb.shape(hbfont, buf)
-        pen, box, x = SVGPathPen(glyphs, ntos=lambda n: str(round(n))), BoundsPen(glyphs), 0
+        pen, box, x = SVGPathPen(glyphs, ntos=lambda n: str(round(n))), PointsPen(glyphs), 0
         for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
             if info.codepoint == 0:
                 sys.exit(f"The font has no letter for part of: {word}")
@@ -45,7 +71,7 @@ def outliner(path):
             for p in (pen, box):
                 glyphs[order[info.codepoint]].draw(TransformPen(p, move))
             x += pos.x_advance
-        return round(x * k), pen.getCommands(), box.bounds
+        return round(x * k), pen.getCommands(), box.points
 
     return draw
 
@@ -56,20 +82,43 @@ for word in words:
     advance, path, _ = heading(word)
     shapes[word] = [advance, path]
 
-# Cards are 3:4, drawn on a 300 x 400 canvas. The stack is as wide as fits while leaving MARGIN free above and below.
-W, H, MARGIN, MAX_WIDTH, GAP = 300, 400, 34, 216, 15
+# Cards are 3:4, drawn on a 300 x 400 canvas. Every line is equally wide and sits as close under the line above as it
+# can with GAP between the letters themselves (not between their boxes). The stack grows until MARGIN is left free.
+W, H, MARGIN, MAX_WIDTH, GAP = 300, 400, 34, 216, 5
 small = outliner(os.path.join(here, "../assets/fonts/anek-ml-500.woff2"))
+
+
+def stack(lines, width):
+    """Places the lines from y = 0 down. Returns ([x, y, scale, path] per line, total height)."""
+    out, low, bottom = [], {}, 0
+    for path, points in lines:
+        x0, x1 = min(p[0] for p in points), max(p[0] for p in points)
+        size = width / (x1 - x0)
+        top, under = {}, {}
+        for px, py in points:
+            col, py = round((px - x0) * size), py * size
+            top[col], under[col] = min(py, top.get(col, py)), max(py, under.get(col, py))
+        if low:
+            y = max(low[c + d] + (GAP * GAP - d * d) ** 0.5 - t
+                    for c, t in top.items() for d in range(-GAP, GAP + 1) if c + d in low)
+        else:
+            y = -min(top.values())
+        out.append([(W - width) / 2 - x0 * size, y, size, path])
+        for c, u in under.items():
+            low[c] = max(u + y, low.get(c, u + y))
+        bottom = max(low.values())
+    return out, bottom
+
+
 stacks = {}
 for text in STACKS:
     lines = [small(w)[1:] for w in text.split()]
-    tall = sum((b[3] - b[1]) / (b[2] - b[0]) for _, b in lines)
-    width = min(MAX_WIDTH, (H - 2 * MARGIN - GAP * (len(lines) - 1)) / tall)
-    y, out = (H - width * tall - GAP * (len(lines) - 1)) / 2, []
-    for path, b in lines:
-        size = width / (b[2] - b[0])
-        out.append([round((W - width) / 2 - b[0] * size, 2), round(y - b[1] * size, 2), round(size, 5), path])
-        y += (b[3] - b[1]) * size + GAP
-    stacks[text] = out
+    width = MAX_WIDTH
+    while stack(lines, width)[1] > H - 2 * MARGIN:
+        width -= 1
+    out, tall = stack(lines, width)
+    stacks[text] = [[round(x, 2), round(y + (H - tall) / 2, 2), round(k, 5), path] for x, y, k, path in out]
+    print(text, "width", width, "height", round(tall))
 shapes["stacks"] = stacks
 
 with open(os.path.join(here, "heading_shapes.json"), "w", encoding="utf-8") as f:
