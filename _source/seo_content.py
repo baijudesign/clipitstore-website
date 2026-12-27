@@ -79,10 +79,10 @@ PRODUCT_SEO = {
     "sections": [
       (("A small framed photo for your fridge", "ഫ്രിഡ്ജിൽ ഒരു കുഞ്ഞു ഫോട്ടോ ഫ്രെയിം"),
        ("Clear acrylic around the photo gives it the look of a tiny glass frame. At 2.5 x 3.5 inch it is bigger than our square magnet, so it suits full-length and portrait photos.",
-        "ഫോട്ടോയ്ക്ക് ചുറ്റുമുള്ള തെളിഞ്ഞ അക്രിലിക് ഇതിന് ഒരു ചെറിയ ഗ്ലാസ് ഫ്രെയിമിന്റെ ഭംഗി നൽകുന്നു. 2.5 x 3.5 ഇഞ്ച് ഉള്ളതുകൊണ്ട് ചതുര മാഗ്നറ്റിനേക്കാൾ വലുതാണ്, മുഴുനീള ഫോട്ടോകൾക്കും പോർട്രെയിറ്റിനും ചേരും.")),
+        "ഫോട്ടോയ്ക്ക് ചുറ്റും തെളിഞ്ഞ അക്രിലിക് ഉള്ളതുകൊണ്ട് ഒരു കുഞ്ഞു ഗ്ലാസ് ഫ്രെയിം പോലെ തോന്നും. 2.5 x 3.5 ഇഞ്ച് ഉള്ളതുകൊണ്ട് ചതുര മാഗ്നറ്റിനേക്കാൾ വലുതാണ്, മുഴുനീള ഫോട്ടോകൾക്കും പോർട്രെയിറ്റിനും ചേരും.")),
       (("Who is it for?", "ആർക്ക് സമ്മാനിക്കാം?"),
        ("Couples, new parents, grandparents and friends moving to another city. One good photo in this magnet makes a complete small gift.",
-        "കപ്പിൾസ്, കുഞ്ഞുണ്ടായ വീട്ടുകാർ, അപ്പൂപ്പനും അമ്മൂമ്മയും, വേറെ നാട്ടിലേക്ക് പോകുന്ന കൂട്ടുകാർ. ഒരു നല്ല ഫോട്ടോ മതി, ഇത് ഒരു ചെറിയ പൂർണ്ണ സമ്മാനമാകും.")),
+        "കപ്പിൾസ്, കുഞ്ഞുണ്ടായ വീട്ടുകാർ, അപ്പൂപ്പനും അമ്മൂമ്മയും, വേറെ നാട്ടിലേക്ക് പോകുന്ന കൂട്ടുകാർ. ഒരു നല്ല ഫോട്ടോ മതി, ഗിഫ്റ്റ് റെഡി.")),
     ],
     "faq": [
       (("What size is the acrylic magnet?", "അക്രിലിക് മാഗ്നറ്റിന്റെ സൈസ് എത്ര?"),
@@ -120,7 +120,7 @@ PRODUCT_SEO = {
   "pearl-beads-keychain": {
     "title": ("Pearl Beads Photo Keychain, Two Sides, ₹129", "പേൾ ബീഡ്സ് ഫോട്ടോ കീചെയിൻ, ₹129"),
     "desc": ("Round acrylic photo keychain with a pearl beaded strap and photos on both sides, ₹129. A pretty personalised gift for her. Order on WhatsApp.",
-             "പേൾ ബീഡ്സ് സ്ട്രാപ്പും രണ്ട് വശത്തും ഫോട്ടോയും ഉള്ള റൗണ്ട് അക്രിലിക് കീചെയിൻ, ₹129. ഭംഗിയുള്ള ഒരു സമ്മാനം. വാട്സ്ആപ്പിൽ ഓർഡർ ചെയ്യാം."),
+             "പേൾ ബീഡ്സ് സ്ട്രാപ്പും രണ്ട് വശത്തും ഫോട്ടോയും ഉള്ള റൗണ്ട് അക്രിലിക് കീചെയിൻ, ₹129. ക്യൂട്ട് ആയ ഒരു ഗിഫ്റ്റ്. വാട്സ്ആപ്പിൽ ഓർഡർ ചെയ്യാം."),
     "sections": [
       (("Two photos and a pearl strap", "രണ്ട് ഫോട്ടോയും ഒരു പേൾ സ്ട്രാപ്പും"),
        ("The beaded strap loops around the wrist or hangs from a handbag. Put one photo on the front and another, or a name, on the back.",
@@ -144,10 +144,10 @@ PRODUCT_SEO = {
     "desc": ("Round acrylic photo keychain with a leather strap and photos on both sides, ₹129. A personalised gift for him, for bike or car keys. Order on WhatsApp.",
              "ലെതർ സ്ട്രാപ്പും രണ്ട് വശത്തും ഫോട്ടോയും ഉള്ള റൗണ്ട് അക്രിലിക് കീചെയിൻ, ₹129. ബൈക്കിന്റെയും കാറിന്റെയും താക്കോലിന് ചേരും. വാട്സ്ആപ്പിൽ ഓർഡർ ചെയ്യാം."),
     "sections": [
-      (("Simple, neat and personal", "ലളിതം, വൃത്തി, സ്വന്തം"),
+      (("Simple, neat and personal", "സിമ്പിൾ, നീറ്റ്, നിങ്ങളുടേത് മാത്രം"),
        ("A leather strap, a key ring and a clear round charm with your photo on both sides. It looks good on bike and car keys without being too flashy.",
-        "ഒരു ലെതർ സ്ട്രാപ്പ്, ഒരു വളയം, രണ്ട് വശത്തും ഫോട്ടോയുള്ള തെളിഞ്ഞ റൗണ്ട് അക്രിലിക്. അധികം പകിട്ടില്ലാതെ ബൈക്കിന്റെയും കാറിന്റെയും താക്കോലിൽ ഭംഗിയായി കിടക്കും.")),
-      (("A gift for him", "ആൺകുട്ടികൾക്ക് ഒരു സമ്മാനം"),
+        "ഒരു ലെതർ സ്ട്രാപ്പ്, ഒരു കീ റിംഗ്, രണ്ട് വശത്തും ഫോട്ടോയുള്ള തെളിഞ്ഞ റൗണ്ട് അക്രിലിക്. ഓവറാകാതെ ബൈക്കിന്റെയും കാറിന്റെയും താക്കോലിൽ നീറ്റായി കിടക്കും.")),
+      (("A gift for him", "ആണുങ്ങൾക്ക് ഒരു ഗിഫ്റ്റ്"),
        ("Give it to a brother, father, husband or friend with a new vehicle. The charm is 36mm, so choose a close-up photo, and use the back for a second photo or a date.",
         "സഹോദരനോ അച്ഛനോ ഭർത്താവിനോ പുതിയ വണ്ടി വാങ്ങിയ കൂട്ടുകാരനോ കൊടുക്കാം. 36mm വലിപ്പമായതിനാൽ അടുത്തുനിന്നുള്ള ഫോട്ടോ തിരഞ്ഞെടുക്കൂ. പിന്നിൽ രണ്ടാമതൊരു ഫോട്ടോയോ തീയതിയോ വെക്കാം.")),
     ],
