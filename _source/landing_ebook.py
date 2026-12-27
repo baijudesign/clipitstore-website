@@ -89,15 +89,18 @@ WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor"
 ICON = "" if (LIVE and BUY_URL) else WA_ICON
 
 CSS = """
-/* RIT Bahadur (SIL OFL, assets/fonts/rit-bahadur-LICENSE.txt): main headings on this page only; small headings and buttons use Anek Medium. It has one weight and is narrow, so it is scaled up; Latin and digits use Fredoka, tiny labels use Manjari. */
-@font-face { font-family: "RIT Bahadur"; font-weight: 100 900; font-display: swap; size-adjust: 138%; unicode-range: U+0020, U+0D00-0D7F, U+200C-200D, U+25CC; src: url(/assets/fonts/rit-bahadur-bold.woff2) format("woff2"); }
+/* Main headings: ML-KV Asif Bold as SVG shapes, see hd(). Small headings and buttons: Anek Medium.
+   Paragraphs: Gayathri (SMC, SIL OFL, assets/fonts/gayathri-LICENSE.txt). */
+@font-face { font-family: "Gayathri"; font-weight: 100 900; font-display: swap; src: url(/assets/fonts/gayathri-400.woff2) format("woff2"); }
+.eb-hd svg { display: inline-block; max-width: none; height: 1.2em; vertical-align: -.35em; fill: currentColor; overflow: visible; }
+.eb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @font-face { font-family: "Anek ML"; font-weight: 100 900; font-display: swap; src: url(/assets/fonts/anek-ml-500.woff2) format("woff2"); }
 html[lang="ml"] body, html[lang="ml"] .eb h3, html[lang="ml"] .eb .btn, html[lang="ml"] .eb .eyebrow { font-family: "Anek ML", "Anek ML Cond", sans-serif; font-weight: 500; }
-html[lang="ml"] .eb h1, html[lang="ml"] .eb h2 { font-family: "RIT Bahadur", "Fredoka", "Anek ML Cond", sans-serif; }
+html[lang="ml"] .eb p, html[lang="ml"] .eb-foot p { font-family: "Gayathri", "Manjari", sans-serif; }
 .eb { --ink2: #15123F; --vio: #6A35FF; --pink: #FF5C9E; --cy: #1FC3F0; --org: #FF9A3D; background: #fff; color: var(--ink2); }
 .eb-w { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 .eb h2 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); line-height: 1.24 !important; text-wrap: balance; margin-bottom: 12px; }
-.eb p { font-size: 1.08rem; color: #48466E; }
+.eb p { font-size: 1.12rem; color: #2B2850; }
 .eb section { padding: 84px 0; position: relative; }
 .eb .mid { text-align: center; }
 .eb .mid > p { max-width: 40em; margin-inline: auto; }
@@ -120,14 +123,14 @@ html[lang="ml"] .eb h1, html[lang="ml"] .eb h2 { font-family: "RIT Bahadur", "Fr
 .eb .eb-kind { display: inline-block; color: #fff; font: 500 1.02rem/1.4 "Anek ML", "Anek ML Cond", sans-serif !important; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.32); margin-bottom: 18px; }
 .eb-hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); line-height: 1.17 !important; text-wrap: balance; }
 .eb-hero h1 em { display: block; font-style: normal; color: var(--yellow); }
-.eb-hero .c .js-p { font-weight: 700; color: var(--yellow); }
+.eb-hero .c .js-p { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--yellow); }
 .eb-hero .c .eb-price .js-p { color: #fff; }
 .eb-hero .c p { color: #EEEBFF; max-width: 32em; }
 .eb-price { display: flex; align-items: baseline; gap: 12px; margin: 20px 0 18px; }
 .eb-price b { font: 700 3rem/1 "Fredoka", sans-serif; }
 .eb-price s { font: 600 1.6rem/1 "Fredoka", sans-serif; color: #D5CEFF; }
 .eb-price .off { align-self: center; padding: 7px 14px; border-radius: 999px; background: #fff; color: #C21F66; font: 500 1.05rem/1.2 "Anek ML", "Anek ML Cond", sans-serif; }
-.eb .eb-hero .eb-until { font: 400 1.02rem/1.6 "Manjari", sans-serif !important; color: #fff; margin: -4px 0 18px; }
+.eb .eb-hero .eb-until { font: 400 1.02rem/1.6 "Gayathri", "Manjari", sans-serif !important; color: #fff; margin: -4px 0 18px; }
 .eb-until b { color: var(--yellow); }
 .eb-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 62px; padding: 12px 32px; border-radius: 999px; background: linear-gradient(100deg, #FFD83D, #FFB52E 55%, var(--org)); color: var(--ink2); font: 500 1.26rem/1.3 "Anek ML", "Anek ML Cond", sans-serif; text-align: center; box-shadow: 0 14px 34px rgba(255,150,40,.42), inset 0 1px 0 rgba(255,255,255,.7); transition: transform .2s, box-shadow .2s; }
 .eb-cta:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(255,150,40,.55), inset 0 1px 0 rgba(255,255,255,.7); }
@@ -145,7 +148,7 @@ html[lang="ml"] .eb h1, html[lang="ml"] .eb h2 { font-family: "RIT Bahadur", "Fr
 .eb .eb-facts { padding: 0; margin-top: -72px; z-index: 3; }
 .eb-facts ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 30px; background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 24px 60px rgba(50,20,140,.18); padding: 30px 12px; text-align: center; }
 .eb-facts li { padding: 0 12px; } .eb-facts li + li { border-inline-start: 1px solid #E3DFF7; }
-.eb-facts b { display: block; font: 700 clamp(1.5rem, 4.4vw, 2.7rem)/1.25 "Fredoka", "RIT Bahadur", "Anek ML Cond", sans-serif; background: linear-gradient(95deg, var(--vio), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.eb-facts b { display: block; font: 700 clamp(1.5rem, 4.4vw, 2.7rem)/1.25 "Fredoka", "Anek ML", "Anek ML Cond", sans-serif; background: linear-gradient(95deg, var(--vio), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .eb-facts span { display: block; font-weight: 500; line-height: 1.35; }
 
 /* bento */
@@ -245,8 +248,8 @@ html[lang="ml"] .eb h1, html[lang="ml"] .eb h2 { font-family: "RIT Bahadur", "Fr
 }
 @media (max-width: 520px) { .eb-for { grid-template-columns: 1fr; gap: 12px; } .eb-for li { padding: 20px 22px; } }
 @media (prefers-reduced-motion: reduce) { .eb-book .bk { animation: none; } .eb * { transition: none !important; } }
-.eb-facts span, .eb-facts div, .eb-facts li, .eb-bento .why .sig, .eb footer a, .eb-foot a { font-family: "Manjari", sans-serif !important; }
-.eb-facts b { font-family: "Fredoka", "RIT Bahadur", sans-serif !important; }
+.eb-facts span, .eb-facts div, .eb-facts li, .eb-bento .why .sig, .eb footer a, .eb-foot a { font-family: "Gayathri", "Manjari", sans-serif !important; }
+.eb-facts b { font-family: "Fredoka", "Anek ML", sans-serif !important; }
 """
 
 
@@ -266,25 +269,20 @@ document.addEventListener('click',function(ev){{if(ev.target.closest&&ev.target.
 """
 
 
-# ML-KV Asif Bold (headings) and ML-KV-Lavanya (paragraphs) are licensed fonts: "All rights reserved", Veerankutty.
-# This repo is public, so their files must NOT be committed. KV_FONTS=<folder> builds a private preview with them
-# (woff2 files embedded); the normal build uses the free RIT Bahadur and Manjari.
-KV_FONTS = os.environ.get("KV_FONTS", "")
-if KV_FONTS:
-    import base64
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "heading_shapes.json"), encoding="utf-8") as f:
+    SHAPES = json.load(f)
 
-    def _face(name, file, extra):
-        with open(os.path.join(KV_FONTS, file), "rb") as f:
-            data = base64.b64encode(f.read()).decode()
-        return (f'@font-face {{ font-family: "{name}"; font-weight: 100 900; {extra} '
-                f'src: url(data:font/woff2;base64,{data}) format("woff2"); }}\n')
 
-    ML = "unicode-range: U+0020-0022, U+0027-002C, U+002E-002F, U+003A-003F, U+0D00-0D7F, U+200C-200D;"
-    CSS = CSS.replace('"RIT Bahadur", "Fredoka", "Anek', '"ML-KV Asif", "Fredoka", "Anek')
-    CSS = CSS.replace('"Fredoka", "RIT Bahadur"', '"Fredoka", "ML-KV Asif"')
-    CSS = CSS.replace('"Manjari"', '"ML-KV Lavanya", "Manjari"')
-    CSS = (_face("ML-KV Asif", "asif-bold.woff2", ML) + _face("ML-KV Lavanya", "lavanya-unicode.woff2", "size-adjust: 118%; " + ML)
-           + CSS + 'html[lang="ml"] .eb p, html[lang="ml"] .eb-foot p { font-family: "ML-KV Lavanya", "Manjari", sans-serif; }\n')
+def hd(text):
+    """A main heading in ML-KV Asif Bold: word shapes to look at, the same words as real text for Google and
+    screen readers. After changing a heading run heading_shapes.py; until then it shows in Anek."""
+    if any(w not in SHAPES for w in text.split()):
+        print("heading has no shapes yet, run heading_shapes.py:", text)
+        return e(text)
+    svg = " ".join(f'<svg viewBox="0 -850 {SHAPES[w][0]} 1200" style="width:{SHAPES[w][0] / 1000:.3f}em">'
+                   f'<path d="{SHAPES[w][1]}"/></svg>' for w in text.split())
+    return f'<span class="eb-sr">{e(text)}</span><span class="eb-hd" aria-hidden="true">{svg}</span>'
+
 
 def page():
     title = "ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ്: മലയാളം ഇ-ബുക്ക് | Clipit Store"
@@ -335,7 +333,7 @@ def page():
         OFFER_START, json.dumps(PHASES), FULL_PRICE,
         "" if LIVE else "\n  window.ebPreview = function (day) { showOffer(START + day * DAY + 1); };") if SHOW_OFFER else ""
     off = f'<span class="off">ഓഫർ: {round(100 - PRICE * 100 / FULL_PRICE)}% കുറവ്</span>' if FULL_PRICE else ""
-    end_h = "ആദ്യത്തെ മാഗ്നറ്റ് ഉണ്ടാക്കാൻ റെഡിയാണോ?" if LIVE else "ബുക്ക് റെഡിയാക്കുകയാണ്"
+    end_h = hd("ആദ്യത്തെ മാഗ്നറ്റ് ഉണ്ടാക്കാൻ റെഡിയാണോ?") if LIVE else hd("ബുക്ക് റെഡിയാക്കുകയാണ്")
     end_p = (f"മലയാളം ഇ-ബുക്ക്, ₹{PRICE}." if LIVE else "ഒരു മെസ്സേജ് അയച്ചിട്ടാൽ മതി. റെഡിയാകുമ്പോൾ ഞാൻ WhatsApp-ൽ അറിയിക്കാം.")
     return f"""<!DOCTYPE html>
 <html lang="ml">
@@ -360,14 +358,14 @@ def page():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
-<link rel="preload" href="/assets/fonts/rit-bahadur-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/gayathri-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>
 {lds}{pixel()}</head>
 <body class="eb">
 <header class="eb-top"><div class="in"><a href="/ml/"><img src="/assets/img/logo.webp" alt="Clipit Store" width="180" height="180"></a><a href="#inside">ബുക്കിൽ എന്തൊക്കെ?</a></div></header>
 <main>
 <section class="eb-hero"><div class="eb-w">
-  <div class="a"><p class="eb-kind">മലയാളം ഇ-ബുക്ക്: {e(BOOK['title'])}</p><h1>പതിനായിരങ്ങൾ മുടക്കുന്നതിന് മുൻപ് <em>ആദ്യം ഇതൊന്ന് പഠിക്കൂ</em></h1></div>
+  <div class="a"><p class="eb-kind">മലയാളം ഇ-ബുക്ക്: {e(BOOK['title'])}</p><h1>{hd('പതിനായിരങ്ങൾ മുടക്കുന്നതിന് മുൻപ്')} <em>{hd('ആദ്യം ഇതൊന്ന് പഠിക്കൂ')}</em></h1></div>
   <div class="b"><div class="eb-book"><div class="bk"><img src="{EB}cover.webp" alt="{e(BOOK['title'])} ഇ-ബുക്കിന്റെ കവർ" width="800" height="1131"></div>
     <img class="mg" src="{IMG}custom-photo-fridge-magnet-3-sm.webp" alt="" width="300" height="300"></div></div>
   <div class="c"><p>ആദ്യമേ 30,000 – 40,000 രൂപ മുടക്കി റിസ്ക് എടുക്കേണ്ട. വെറും <span class="js-p">₹{PRICE}</span>-ന് ഈ ബുക്ക് വായിക്കൂ. ഫോട്ടോ ഫ്രിഡ്ജ് മാഗ്നറ്റ് ബിസിനസ് നിങ്ങൾക്ക് പറ്റിയതാണോ എന്ന് എന്നിട്ട് തീരുമാനിക്കൂ.</p>
@@ -383,11 +381,11 @@ def page():
 
 <section><div class="eb-w eb-bento">
   <div class="ph"><img src="{IMG}custom-photo-fridge-magnet-2.webp" alt="ഫോട്ടോകൾ പ്രിന്റ് ചെയ്ത അഞ്ച് ചതുര ഫ്രിഡ്ജ് മാഗ്നറ്റുകൾ" width="800" height="800" loading="lazy"></div>
-  <div class="what"><h2>ഒരു ഫോട്ടോയിൽ നിന്ന് ഒരു ബിസിനസ്</h2>
+  <div class="what"><h2>{hd('ഒരു ഫോട്ടോയിൽ നിന്ന് ഒരു ബിസിനസ്')}</h2>
     <p>കസ്റ്റമറുടെ സ്വന്തം ഫോട്ടോ വച്ച ഒരു കുഞ്ഞു ഫ്രിഡ്ജ് മാഗ്നറ്റ്.</p>
     <p>പിറന്നാൾ, കല്യാണം, ട്രിപ്പ്. ആളുകൾ ഇത് വാങ്ങുന്നത് ഒരു സാധനമായിട്ടല്ല, ഒരു ഓർമ്മയായിട്ടാണ്.</p>
     <p>ഇത് വീട്ടിൽ ഇരുന്ന് ഉണ്ടാക്കാം. എങ്ങനെ എന്നതാണ് ഈ ബുക്ക്.</p></div>
-  <div class="why"><h2>എന്തിനാണ് ഞാൻ ഇത് എഴുതിയത്?</h2>
+  <div class="why"><h2>{hd('എന്തിനാണ് ഞാൻ ഇത് എഴുതിയത്?')}</h2>
     <p>ഞാൻ തുടങ്ങുമ്പോൾ ചോദിക്കാൻ ആരുമുണ്ടായിരുന്നില്ല.</p>
     <p class="q">ഏത് മെഷീൻ? ഏത് പേപ്പർ? എത്ര രൂപയ്ക്ക് വിൽക്കണം? എവിടെ വിൽക്കണം?</p>
     <p>ഓരോന്നും പലരോടും ചോദിച്ചും, തെറ്റിയും തിരുത്തിയുമാണ് ഞാൻ പഠിച്ചെടുത്തത്. ആ വഴി നിങ്ങൾക്ക് എളുപ്പമാക്കാനാണ് ഈ ബുക്ക്.</p>
@@ -397,27 +395,27 @@ def page():
 </div></section>
 
 <section id="inside" class="eb-ask"><div class="eb-w mid">
-  <h2>ഈ ചോദ്യങ്ങൾ നിങ്ങളുടെ മനസ്സിലുണ്ടോ?</h2>
+  <h2>{hd('ഈ ചോദ്യങ്ങൾ നിങ്ങളുടെ മനസ്സിലുണ്ടോ?')}</h2>
   <p>എല്ലാത്തിനും ഉത്തരം ബുക്കിലുണ്ട്. {N_CH} അധ്യായങ്ങളിലായി.</p>
   <ul class="eb-q">{questions}</ul>
   {cta()}
 </div></section>
 
 <section class="eb-peek"><div class="eb-w mid">
-  <h2>ബുക്കിന്റെ ഉള്ളിൽ നിന്ന്</h2>
+  <h2>{hd('ബുക്കിന്റെ ഉള്ളിൽ നിന്ന്')}</h2>
   <p>ബാക്കി വായിക്കാൻ ബുക്ക് തുറക്കണം.</p>
   <div class="eb-pages">{pages}</div>
 </div></section>
 
 <section class="eb-who"><div class="eb-w mid">
-  <h2>ഇത് ആർക്കൊക്കെ പറ്റും?</h2>
+  <h2>{hd('ഇത് ആർക്കൊക്കെ പറ്റും?')}</h2>
   <ul class="eb-for">{who}</ul>
   <div class="eb-not"><h3>ഇത് ആർക്ക് പറ്റില്ല?</h3>{notfor}</div>
 </div></section>
 
-<section class="eb-faq"><div class="eb-w"><h2 class="mid">സംശയങ്ങൾ</h2>{faq}</div></section>
+<section class="eb-faq"><div class="eb-w"><h2 class="mid">{hd('സംശയങ്ങൾ')}</h2>{faq}</div></section>
 
-<section class="eb-end"><div class="eb-w"><div class="pn"><h2>{e(end_h)}</h2><p>{e(end_p)}</p>{cta()}</div></div></section>
+<section class="eb-end"><div class="eb-w"><div class="pn"><h2>{end_h}</h2><p>{e(end_p)}</p>{cta()}</div></div></section>
 </main>
 <footer class="eb-foot"><div class="eb-w">
   <p>ഈ പേജിലെയും ബുക്കിലെയും കണക്കുകൾ എഴുതിയ ആളുടെ അനുഭവത്തിൽ നിന്നുള്ളതാണ്. വരുമാനത്തിന് ഗ്യാരന്റി ഇല്ല. ഓരോരുത്തരുടെയും ഫലം വ്യത്യസ്തമായിരിക്കും.</p>
