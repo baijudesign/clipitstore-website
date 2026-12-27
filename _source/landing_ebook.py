@@ -79,7 +79,21 @@ FAQ = [
     ("ബുക്ക് വാങ്ങിയാൽ മാത്രം മതിയോ? വേറെ ചെലവുണ്ടോ?", "ഉണ്ട്. ബിസിനസ് തുടങ്ങാൻ മെഷീനും സാധനങ്ങളും വാങ്ങണം. അതിന് വേറെ പൈസ വേണം. എത്ര വേണ്ടിവരും എന്ന കണക്ക് ബുക്കിലുണ്ട്. അത് കണ്ടിട്ട് തുടങ്ങണോ എന്ന് തീരുമാനിക്കാം."),
     ("എനിക്ക് എത്ര ലാഭം കിട്ടും?", "അത് ഞാൻ ഉറപ്പ് പറയില്ല. സ്ഥലവും വിലയും നിങ്ങളുടെ അധ്വാനവും അനുസരിച്ച് മാറും. എന്റെ സ്വന്തം കണക്കുകൾ ബുക്കിൽ തുറന്ന് എഴുതിയിട്ടുണ്ട്."),
     ("ബുക്കിനൊപ്പം മെഷീൻ കിട്ടുമോ?", "ഇല്ല, ഇത് ബുക്ക് മാത്രമാണ്."),
+    ("വാങ്ങിയിട്ട് ഇഷ്ടമായില്ലെങ്കിൽ പൈസ തിരികെ കിട്ടുമോ?", "ഇല്ല. ഇത് ഡിജിറ്റൽ ബുക്കാണ്, ഫയൽ കിട്ടിക്കഴിഞ്ഞാൽ റിട്ടേൺ ഇല്ല. അതുകൊണ്ട് ഈ പേജ് മുഴുവൻ വായിച്ച്, സംശയമുണ്ടെങ്കിൽ WhatsApp-ൽ ചോദിച്ചിട്ട് മാത്രം വാങ്ങൂ."),
+    ("ഫയൽ തുറക്കാൻ പറ്റിയില്ലെങ്കിലോ?", "WhatsApp-ൽ ഒരു മെസ്സേജ് അയയ്ക്കൂ. ശരിയായ ഫയൽ വീണ്ടും അയച്ചുതരും. എന്നിട്ടും ശരിയായില്ലെങ്കിൽ പൈസ തിരികെ തരും. ഒരേ ബുക്കിന് രണ്ട് തവണ പൈസ പോയാൽ അധികം പോയതും തിരികെ തരും."),
+    ("PDF കൂട്ടുകാർക്ക് അയച്ചുകൊടുക്കാമോ?", "പാടില്ല. ഒരാൾ വാങ്ങുന്ന ബുക്ക് ആ ആൾക്ക് വായിക്കാൻ മാത്രമുള്ളതാണ്. കൂട്ടുകാർക്ക് വേണമെങ്കിൽ ഈ പേജിന്റെ ലിങ്ക് അയച്ചുകൊടുക്കൂ."),
+    ("പ്രിന്റ് എടുത്ത് വായിക്കാമോ?", "എടുക്കാം, സ്വന്തം ആവശ്യത്തിന്. പ്രിന്റ് എടുത്ത് മറ്റുള്ളവർക്ക് കൊടുക്കാനോ വിൽക്കാനോ പാടില്ല."),
+    ("ബുക്കിലെ കാര്യങ്ങൾ വച്ച് സ്വന്തം ബിസിനസ് തുടങ്ങാമോ?", "തീർച്ചയായും, അതിനാണ് ഈ ബുക്ക്. നിങ്ങൾ ഉണ്ടാക്കുന്ന മാഗ്നറ്റുകൾ നിങ്ങളുടെ പേരിൽ വിൽക്കാം. ബുക്ക് വിൽക്കാൻ മാത്രമാണ് അനുവാദം ഇല്ലാത്തത്."),
 ]
+
+# Rules of the sale. Consumer Protection (E-Commerce) Rules 2020, rule 6: a "no return" policy must be shown before the
+# sale and cannot cover a faulty or wrongly described product, so keep the last card.
+YEAR = 2026
+OWNER = "ബൈജു, Clipit Store (clipitstore.in)"
+TERMS = [("കോപ്പിറൈറ്റ്", f"© {YEAR} {OWNER}. ബുക്കിലെ എഴുത്തും ചിത്രങ്ങളും അനുവാദമില്ലാതെ കോപ്പി ചെയ്യാൻ പാടില്ല."),
+         ("റീസെയിൽ പാടില്ല", "ഈ ബുക്ക് വിൽക്കാനോ, ഷെയർ ചെയ്യാനോ, ഗ്രൂപ്പിലോ വെബ്സൈറ്റിലോ ഇടാനോ പാടില്ല. വാങ്ങിയ ആൾക്ക് വായിക്കാൻ മാത്രം."),
+         ("റിട്ടേൺ ഇല്ല", "ഡിജിറ്റൽ ബുക്കായതുകൊണ്ട് വാങ്ങിയ ശേഷം മനസ്സ് മാറിയാൽ പൈസ തിരികെ കിട്ടില്ല."),
+         ("ഫയലിന് പ്രശ്നം വന്നാൽ", "ശരിയായ ഫയൽ വീണ്ടും തരും. അത് പറ്റിയില്ലെങ്കിൽ പൈസ തിരികെ തരും.")]
 if not LIVE:
     FAQ.append(("ബുക്ക് എപ്പോൾ കിട്ടും?", "ഞാൻ ഇപ്പോൾ ബുക്ക് എഴുതി തീർക്കുകയാണ്. WhatsApp-ൽ ഒരു മെസ്സേജ് അയച്ചാൽ റെഡിയാകുമ്പോൾ അറിയിക്കാം."))
 
@@ -199,6 +213,7 @@ html[lang="ml"] .eb p, html[lang="ml"] .eb-foot p { font-family: "Gayathri", "Ma
 .eb-not { margin-top: 20px; border-radius: 28px; padding: 30px 32px; background: #F3F1FB; display: grid; grid-template-columns: .8fr 1fr 1fr; gap: 28px; text-align: start; align-items: start; }
 .eb-not h3 { font-size: 1.55rem; }
 
+.eb .eb-terms { padding-top: 0; } .eb-terms .eb-for p { font-size: 1.04rem; } .eb-note a { color: inherit; text-decoration: underline; }
 /* faq */
 .eb .eb-faq { padding-top: 0; }
 .eb-faq .eb-w { max-width: 820px; }
@@ -307,6 +322,7 @@ def page():
         f'<figure><img src="{EB}page-{k}.webp" alt="ബുക്കിലെ ഒരു പേജ്: {e(c)}" width="600" height="810" loading="lazy"></figure>'
         for k, c in SAMPLES)
     who = "".join(f"<li><b>{e(a)}</b><p>{e(b)}</p></li>" for a, b in FOR)
+    terms = "".join(f"<li><b>{e(a)}</b><p>{e(b)}</p></li>" for a, b in TERMS)
     notfor = "".join(f"<p>{e(a)}</p>" for a in NOT_FOR)
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
     ld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -314,10 +330,12 @@ def page():
     if LIVE:
         ld.append({"@context": "https://schema.org", "@type": "Book", "name": BOOK["title"], "inLanguage": "ml",
                    "bookFormat": "https://schema.org/EBook", "image": f"{SITE}{EB}share.jpg",
+                   "author": {"@type": "Person", "name": "ബൈജു"}, "copyrightYear": YEAR,
                    "publisher": {"@type": "Organization", "name": "Clipit Store"}})
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     robots = "" if LIVE else '<meta name="robots" content="noindex">\n'
-    note = f'<p class="eb-note">{e(CTA_NOTE)}</p>' if CTA_NOTE else ""
+    note = (f'<p class="eb-note">{e(CTA_NOTE)}</p>' if CTA_NOTE else "") + (
+        '<p class="eb-note">ഡിജിറ്റൽ ബുക്ക്, റിട്ടേൺ ഇല്ല. <a href="#terms">നിബന്ധനകൾ</a></p>' if LIVE else "")
     old = f'<s class="js-s" aria-label="യഥാർത്ഥ വില {FULL_PRICE} രൂപ">₹{FULL_PRICE}</s>' if FULL_PRICE else ""
     until = '<p class="eb-until" hidden></p>' if SHOW_OFFER else ""
     offer_js = """
@@ -430,10 +448,14 @@ def page():
 
 <section class="eb-faq"><div class="eb-w"><h2 class="mid">{hd('സംശയങ്ങൾ')}</h2>{faq}</div></section>
 
+<section class="eb-terms" id="terms"><div class="eb-w"><h2 class="mid">{hd('വാങ്ങുന്നതിന് മുൻപ് അറിയാൻ')}</h2>
+  <ul class="eb-for">{terms}</ul></div></section>
+
 <section class="eb-end"><div class="eb-w"><div class="pn"><h2>{end_h}</h2><p>{e(end_p)}</p>{cta()}</div></div></section>
 </main>
 <footer class="eb-foot"><div class="eb-w">
   <p>ഈ പേജിലെയും ബുക്കിലെയും കണക്കുകൾ എഴുതിയ ആളുടെ അനുഭവത്തിൽ നിന്നുള്ളതാണ്. വരുമാനത്തിന് ഗ്യാരന്റി ഇല്ല. ഓരോരുത്തരുടെയും ഫലം വ്യത്യസ്തമായിരിക്കും.</p>
+  <p>© {YEAR} {OWNER}. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.</p>
   <a href="/ml/">Clipit Store</a><a href="https://instagram.com/{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a>
 </div></footer>
 <div class="eb-bar" id="bar"><div>{old}<b class="js-p">₹{PRICE}</b></div>{cta()}</div>
